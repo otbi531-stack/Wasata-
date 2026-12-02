@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1793825323">
+<meta name="app-version" content="1796194930">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -5443,7 +5443,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1793825323';
+const APP_VERSION = '1796194930';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
@@ -5475,5 +5475,6 @@ checkForUpdate();
 
 init();
 </script>
+<script>if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load', function(){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }); }</script>
 </body>
 </html>
