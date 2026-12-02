@@ -1,7 +1,27 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1793332060">
+<meta name="app-version" content="1793825323">
+<!--
+  وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
+  يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
+  Copying, modifying, redistributing, rehosting or reverse engineering is prohibited without written permission.
+-->
+<meta name="author" content="وسطاء المملكة">
+<meta name="copyright" content="© 2026 وسطاء المملكة. جميع الحقوق محفوظة">
+<script>
+/* حماية: يعمل التطبيق على النطاق الرسمي فقط */
+(function(){
+  var h = location.hostname;
+  if(h === 'wastaksa.com' || h === 'www.wastaksa.com' || h === 'otbi531-stack.github.io' || h === 'localhost' || h === '127.0.0.1' || h === '') return;
+  var u = 'https://wastaksa.com/';
+  window.__WS_BLOCKED = true;
+  try{
+    window.stop();
+    document.documentElement.innerHTML = '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نسخة غير رسمية</title></head>' + '<body style="margin:0;font-family:-apple-system,system-ui,Tahoma,Arial,sans-serif;background:#0b1f20;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px" data-wsk="f21941473b68"><div style="max-width:420px;line-height:2"><div style="font-size:44px">⚠️</div><h2 style="margin:6px 0">هذه نسخة غير رسمية</h2><p>هذا ليس موقع «وسطاء المملكة» الرسمي. استعمال اسم المنصة وشعارها وشيفرتها دون إذن كتابي مخالفة للحقوق المحفوظة.</p><p><a href="' + u + '" style="color:#e6c36a;font-weight:700">الرابط الرسمي</a></p><p style="color:#9aa0a6;font-size:13px">This is an unofficial copy of Wasata Almamlaka.</p></div></body></html>';
+  }catch(e){ location.replace(u); }
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>وسطاء المملكة</title>
@@ -39,6 +59,16 @@
   var st2 = document.createElement('style'); st2.id = 'hdrTheme'; st2.textContent = css; document.head.appendChild(st2);
   var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t.meta);
 })();
+</script>
+<script>
+/* معاينة ألوان (ذهبي/رصاصي): أضف إلى الرابط ?theme=pick أو gold أو graphite أو luxe، ولإنهائها ?theme=reset. لا أثر على من لا يستعملها */
+(function(){ try{
+  var q = (location.search.match(/[?&]theme=([a-z]+)/) || [])[1];
+  if(q === 'reset'){ localStorage.removeItem('wasata_theme'); localStorage.removeItem('wasata_theme_bar'); }
+  else if(q === 'gold' || q === 'graphite' || q === 'luxe'){ localStorage.setItem('wasata_theme', q); localStorage.setItem('wasata_theme_bar', '1'); }
+  else if(q === 'pick'){ localStorage.setItem('wasata_theme_bar', '1'); }
+  var t = localStorage.getItem('wasata_theme'); if(t) document.documentElement.setAttribute('data-theme', t);
+}catch(e){} })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -791,6 +821,101 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 .pv-count{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);color:#9aa0a6;font-size:14px;direction:ltr}
 .pv-back{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(38,38,38,.92);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .pv-back .ic{width:24px;height:24px;stroke-width:2.4}
+/* ===== معاينة ألوان: ذهبي / رصاصي / ذهبي+رصاصي (لا تعمل إلا مع data-theme) ===== */
+html[data-theme="gold"] .add-btn,
+html[data-theme="gold"] .btn-save,
+html[data-theme="gold"] .wa-app-btn,
+html[data-theme="gold"] .sb-open,
+html[data-theme="gold"] .mp .mp-open,
+html[data-theme="gold"] .pg-actions .main{background:linear-gradient(180deg,#e9c76e,#d4a63c);color:#2b2208;border:1px solid #b8892a}
+html[data-theme="gold"] .fin-seg button.on,
+html[data-theme="gold"] .fin-chips button.on,
+html[data-theme="gold"] .lib-tabs button.on,
+html[data-theme="gold"] .mtab.active,
+html[data-theme="gold"] .allmap-filters .chip.active{background:#d4a63c;color:#2b2208;border-color:#b8892a}
+html[data-theme="gold"] .pg-chipsel button.on,
+html[data-theme="gold"] .rq-steps span.on,
+html[data-theme="gold"] .rq-bank.on,
+html[data-theme="gold"] .ra-st button.on{background:#f4ead0;border-color:#dcc27a}
+html[data-theme="gold"] .rq-bank.on .rq-chk{background:#b8892a;border-color:#b8892a}
+html[data-theme="gold"] .bottom-nav button.on{color:#6b4e0e}
+html[data-theme="gold"] .bottom-nav button.on::after{background:#b8892a}
+html[data-theme="gold"] .bottom-nav button.on::before{background:#f4ead0;border-color:#dcc27a}
+html[data-theme="graphite"] .add-btn,
+html[data-theme="graphite"] .btn-save,
+html[data-theme="graphite"] .wa-app-btn,
+html[data-theme="graphite"] .sb-open,
+html[data-theme="graphite"] .mp .mp-open,
+html[data-theme="graphite"] .pg-actions .main{background:linear-gradient(180deg,#3a3b40,#2b2c30);color:#fff;border:1px solid #1f2023}
+html[data-theme="graphite"] .fin-seg button.on,
+html[data-theme="graphite"] .fin-chips button.on,
+html[data-theme="graphite"] .lib-tabs button.on,
+html[data-theme="graphite"] .mtab.active,
+html[data-theme="graphite"] .allmap-filters .chip.active{background:#2b2c30;color:#fff;border-color:#2b2c30}
+html[data-theme="graphite"] .pg-chipsel button.on,
+html[data-theme="graphite"] .rq-steps span.on,
+html[data-theme="graphite"] .rq-bank.on,
+html[data-theme="graphite"] .ra-st button.on{background:#e7e8ea;border-color:#c7c9cd}
+html[data-theme="graphite"] .rq-bank.on .rq-chk{background:#2b2c30;border-color:#2b2c30}
+html[data-theme="graphite"] .bottom-nav{background:rgba(34,35,38,.97);border-color:rgba(255,255,255,.08)}
+html[data-theme="graphite"] .bottom-nav button{color:#9aa0a6}
+html[data-theme="graphite"] .bn-i,
+html[data-theme="graphite"] .bottom-nav button.on .bn-i{filter:none}
+html[data-theme="graphite"] .bottom-nav button.on{color:#fff}
+html[data-theme="graphite"] .bottom-nav button.on::before{background:#3a3b40;border-color:#4a4b50}
+html[data-theme="graphite"] .bottom-nav button.on::after{background:#fff}
+html[data-theme="graphite"] .menu-dot,
+html[data-theme="graphite"] .bell-btn,
+html[data-theme="graphite"] body .seeker-back{background:rgba(34,35,38,.94);color:#fff}
+html[data-theme="graphite"] .lib-back,
+html[data-theme="graphite"] .gate-back{background:#2b2c30;color:#fff}
+html[data-theme="luxe"] .add-btn,
+html[data-theme="luxe"] .btn-save,
+html[data-theme="luxe"] .wa-app-btn,
+html[data-theme="luxe"] .sb-open,
+html[data-theme="luxe"] .mp .mp-open,
+html[data-theme="luxe"] .pg-actions .main{background:linear-gradient(180deg,#e9c76e,#d4a63c);color:#2b2208;border:1px solid #b8892a}
+html[data-theme="luxe"] .fin-seg button.on,
+html[data-theme="luxe"] .fin-chips button.on,
+html[data-theme="luxe"] .lib-tabs button.on,
+html[data-theme="luxe"] .mtab.active,
+html[data-theme="luxe"] .allmap-filters .chip.active{background:#2b2c30;color:#e6c36a;border-color:#2b2c30}
+html[data-theme="luxe"] .pg-chipsel button.on,
+html[data-theme="luxe"] .rq-steps span.on,
+html[data-theme="luxe"] .rq-bank.on,
+html[data-theme="luxe"] .ra-st button.on{background:#f4ead0;border-color:#dcc27a}
+html[data-theme="luxe"] .rq-bank.on .rq-chk{background:#b8892a;border-color:#b8892a}
+html[data-theme="luxe"] .bottom-nav{background:rgba(34,35,38,.97);border-color:rgba(255,255,255,.08)}
+html[data-theme="luxe"] .bottom-nav button{color:#9aa0a6}
+html[data-theme="luxe"] .bn-i,
+html[data-theme="luxe"] .bottom-nav button.on .bn-i{filter:none}
+html[data-theme="luxe"] .bottom-nav button.on{color:#e6c36a}
+html[data-theme="luxe"] .bottom-nav button.on::before{background:#3a3b40;border-color:#4a4b50}
+html[data-theme="luxe"] .bottom-nav button.on::after{background:#e6c36a}
+html[data-theme="luxe"] .menu-dot,
+html[data-theme="luxe"] .bell-btn,
+html[data-theme="luxe"] body .seeker-back{background:rgba(34,35,38,.94);color:#e6c36a}
+html[data-theme="luxe"] .lib-back,
+html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
+#themeBar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:4px;padding:5px 6px;border-radius:999px;background:rgba(24,25,28,.94);box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:calc(100vw - 16px);overflow-x:auto;white-space:nowrap;direction:rtl}
+#themeBar span{color:#9aa0a6;font-size:11px;padding:0 6px}
+#themeBar button{border:0;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;background:#3a3b40;color:#e8e8ea;cursor:pointer;flex:none}
+#themeBar button.on{background:#e6c36a;color:#2b2208}
+#themeBar button.end{background:#5a2a28;color:#fff;padding:6px 9px}
+@media (max-width:420px){#themeBar span{display:none}}
+/* ===== ملاك العقار ===== */
+.ow-filters{display:flex;gap:8px;margin-bottom:10px}
+.ow-filters select{flex:1;min-width:0;padding:10px;border:1px solid var(--field-line);border-radius:12px;background:var(--field);font-family:inherit;font-size:14px;color:var(--text)}
+.ow-contact{margin-top:8px;padding:8px 10px;border-radius:12px;background:#f4ead0;border:1px solid #dcc27a;font-size:14px}
+/* ===== قناة مباشر ===== */
+.dc-grid{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+#dTabs button .tb{display:inline-block;min-width:18px;margin-right:4px;padding:0 5px;border-radius:999px;background:#d94b3d;color:#fff;font-size:11px;line-height:18px}
+/* صفحة الترحيب على الشاشات العريضة: الأزرار الأربعة في صفين بعمودين ليبقى شريط الإدارة والدعم ظاهراً دون تمرير */
+@media (min-width:700px){
+  #welcomeOverlay .container{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}
+  #welcomeOverlay .container .footer-row,#welcomeOverlay .container .ver{grid-column:1 / -1}
+}
+:root{--wsk:"44e5a3c0f8ce"}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -806,6 +931,8 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.6 4 9.8A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2c0 5.8-8 10.7-8 10.7z"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6 6.9 19.3l1-5.7-4.1-4 5.7-.8z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.6"/><path d="M11.6 12H21M17.5 12v3.2M20.5 12v2.2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h11"/><circle cx="19.5" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="1.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h4.2v-6h4.6v6h4.2V10"/></symbol>
@@ -983,6 +1110,7 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
     <button type="button" class="map-all-btn" id="welcomeSeekerBtn">🔎 باحث عن عقار</button>
     <button type="button" class="map-all-btn" id="welcomeLoginBtn">🏢 تسجيل وسيط عقاري</button>
     <button type="button" class="map-all-btn" id="welcomeDevBtn">🏗️ تسجيل مطور عقاري</button>
+    <button type="button" class="map-all-btn" id="welcomeDirectBtn">🤝 مباشر (بلا وسيط)</button>
     <div class="footer-row"><a class="link-btn" id="welcomeSupport" href="#" target="_blank" rel="noopener noreferrer">🛠️ الدعم الفني</a><button type="button" class="link-btn" id="welcomeOwnerBtn">الإدارة</button></div>
     <div class="ver" id="appVer2" title="اضغط للتحقق من آخر إصدار"></div>
   </div>
@@ -1200,8 +1328,38 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <!-- الحسابات والصلاحيات (للإدارة) -->
 <div class="overlay" id="roleAdminOverlay" style="z-index:53">
   <div class="modal pg">
-    <div class="pg-bar"><button class="lib-back" id="rlClose" type="button">× إغلاق</button><h2>👥 الحسابات والصلاحيات</h2></div>
+    <div class="pg-bar"><button class="lib-back" id="rlClose" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button><h2>👥 الحسابات والصلاحيات</h2></div>
     <div id="rlBody"></div>
+  </div>
+</div>
+
+<!-- قناة «مباشر (بلا وسيط)»: مالك ومشترٍ -->
+<div class="overlay" id="directChoiceOverlay" style="z-index:1002">
+  <div class="modal">
+    <h2>🤝 مباشر (بلا وسيط)</h2>
+    <div class="picker-hint">تواصل مباشر بين المالك والمشتري. تعتمد الإدارة كل مالك ومشترٍ قبل ظهورهما، ولا يرى أحدهما جوال الآخر إلا بقبول طلب التواصل.</div>
+    <div class="dc-grid"><button type="button" class="map-all-btn" id="dcOwner">🔑 مالك</button><button type="button" class="map-all-btn" id="dcBuyer">🛒 مشتري</button></div>
+    <div class="modal-actions"><button class="btn-cancel" id="dcCancel" type="button">رجوع</button></div>
+  </div>
+</div>
+<div class="overlay" id="directOverlay" style="z-index:1001">
+  <div class="modal pg">
+    <div class="pg-bar"><button class="lib-back" id="dBack" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="dTitle">🤝 مباشر</h2></div>
+    <div class="lib-tabs" id="dTabs"></div>
+    <div id="dBody"></div>
+  </div>
+</div>
+<div class="overlay" id="dFormOverlay" style="z-index:1002">
+  <div class="modal">
+    <h2 id="dfTitle"></h2>
+    <div id="dfBody"></div>
+  </div>
+</div>
+<div class="overlay" id="dAdminOverlay" style="z-index:53">
+  <div class="modal pg">
+    <div class="pg-bar"><button class="lib-back" id="dmClose" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button><h2>🤝 مباشر (إدارة)</h2></div>
+    <div class="lib-tabs" id="dmTabs"></div>
+    <div id="dmBody"></div>
   </div>
 </div>
 
@@ -1217,7 +1375,7 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <!-- اهتمام العميل بمشروع (يصل إلى المطور بموافقته) -->
 <div class="overlay" id="leadOverlay" style="z-index:52">
   <div class="modal pg">
-    <div class="pg-bar"><button class="lib-back" id="ldBack" type="button">× إغلاق</button><h2 id="ldTitle">اهتمامي بالمشروع</h2></div>
+    <div class="pg-bar"><button class="lib-back" id="ldBack" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button><h2 id="ldTitle">اهتمامي بالمشروع</h2></div>
     <div id="ldForm"></div>
   </div>
 </div>
@@ -1225,7 +1383,7 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <!-- العملاء المهتمون (للمطور المعتمد وللإدارة) -->
 <div class="overlay" id="leadsOverlay" style="z-index:53">
   <div class="modal pg">
-    <div class="pg-bar"><button class="lib-back" id="lsClose" type="button">× إغلاق</button><h2>🙋 العملاء المهتمون</h2></div>
+    <div class="pg-bar"><button class="lib-back" id="lsClose" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button><h2>🙋 العملاء المهتمون</h2></div>
     <div class="ra-st" id="lsFilter" style="margin:0 0 10px"></div>
     <div id="lsBody"></div>
   </div>
@@ -1234,7 +1392,7 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <!-- طلبات التمويل (للإدارة) -->
 <div class="overlay" id="reqAdminOverlay" style="z-index:53">
   <div class="modal pg">
-    <div class="pg-bar"><button class="lib-back" id="raClose" type="button">× إغلاق</button><h2>📨 طلبات التمويل</h2></div>
+    <div class="pg-bar"><button class="lib-back" id="raClose" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button><h2>📨 طلبات التمويل</h2></div>
     <div class="ra-st" id="raFilter" style="margin:0 0 10px"></div>
     <div id="raBody"></div>
   </div>
@@ -1446,6 +1604,10 @@ body .menu-dot{width:44px;height:44px;border-radius:50%;font-size:0}
 <div class="toast" id="toast"></div>
 
 <script>
+(function(){ var h = location.hostname, v = 0, i, A = [3959762501, 3090360211, 1505998205, 745741878, 2783152429]; for(i = 0; i < h.length; i++) v = (v * 31 + h.charCodeAt(i)) >>> 0;
+  if(h !== '' && A.indexOf(v) < 0){ document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif;direction:rtl">هذه نسخة غير رسمية من «وسطاء المملكة».<br><a href="https://wastaksa.com/">الرابط الرسمي</a></div>'; throw new Error('unofficial-copy'); } })();
+const WS_FP = ['ff27ab0b9137', 'WSM-55227921'];
+try{ console.info('%cوسطاء المملكة', 'font:700 14px sans-serif;color:#e6c36a;background:#0b1f20;padding:4px 10px;border-radius:6px', '© 2026 جميع الحقوق محفوظة. يُمنع النسخ أو إعادة النشر دون إذن كتابي.'); Object.defineProperty(window, '__ws', { value: WS_FP[0] }); }catch(e){}
 const firebaseConfig = {
   apiKey: "AIzaSyDSJxDhDUlDHmNOMsNJu5BEP9TxzifKux0",
   authDomain: "wasata-almamlaka.firebaseapp.com",
@@ -1682,7 +1844,7 @@ function cardHTML(it, ctx){
   const mine = !!(uid && it.ownerId === uid), id = esc(it.id);
   const sold = isSold(it), expired = isExpired(it), active = !sold && !expired;
   const canDelete = mine || isOwner;
-  const shareText = `🏢 ${it.propertyType || 'عقار'} ${it.type === 'طلب' ? 'مطلوب' : 'للعرض'} - ${it.city}${it.neighborhood ? ' / حي ' + it.neighborhood : ''}\n${it.area ? '📐 المساحة: ' + it.area + '\n' : ''}${it.price ? '💰 ' + it.price + '\n' : ''}${it.desc ? it.desc + '\n' : ''}${it.video && videoInfo(it.video) ? '🎬 فيديو: ' + it.video + '\n' : ''}${it.code ? '🔖 رقم الإعلان: \u200E' + it.code + '\u200E\n' : ''}\nعبر تطبيق وسطاء المملكة\nhttps://otbi531-stack.github.io/Wasata-/`;
+  const shareText = `🏢 ${it.propertyType || 'عقار'} ${it.type === 'طلب' ? 'مطلوب' : 'للعرض'} - ${it.city}${it.neighborhood ? ' / حي ' + it.neighborhood : ''}\n${it.area ? '📐 المساحة: ' + it.area + '\n' : ''}${it.price ? '💰 ' + it.price + '\n' : ''}${it.desc ? it.desc + '\n' : ''}${it.video && videoInfo(it.video) ? '🎬 فيديو: ' + it.video + '\n' : ''}${it.code ? '🔖 رقم الإعلان: \u200E' + it.code + '\u200E\n' : ''}\nعبر تطبيق وسطاء المملكة\nhttps://wastaksa.com/`;
   let actions = '';
   if(active){
     actions += `<button class="btn-small btn-fav" data-act="fav" data-id="${id}" aria-label="المفضلة">${favSvg(favs.includes(it.id))}</button>`;
@@ -2022,7 +2184,7 @@ async function buildShareImage(it){
   x.fillStyle = '#00181a'; x.fillRect(0, 1228, W, 122);
   if(it.agent){ x.fillStyle = '#ffffff'; fitFont(x, 'الوسيط: ' + it.agent, 40, '700', F, 560); x.fillText('الوسيط: ' + it.agent, 1040, 1290); }
   if(it.phone){ x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = '#e6c07b'; x.font = '700 46px ' + F; x.fillText(it.phone, 40, 1290); x.direction = 'rtl'; x.textAlign = 'right'; }
-  x.fillStyle = '#6f9a96'; x.font = '400 26px ' + F; x.textAlign = 'center'; x.direction = 'ltr'; x.fillText('otbi531-stack.github.io/Wasata-', 540, 1334); x.direction = 'rtl';
+  x.fillStyle = '#6f9a96'; x.font = '400 26px ' + F; x.textAlign = 'center'; x.direction = 'ltr'; x.fillText('wastaksa.com', 540, 1334); x.direction = 'rtl';
   return new Promise(res => cv.toBlob(res, 'image/jpeg', 0.92));
 }
 async function shareListingImage(it){
@@ -2662,7 +2824,7 @@ function openFin(price, from){ finFrom = from || null;
 }
 function finShareText(){
   const P = Math.max(0, fin.price - fin.down), r = finCalc(P, fin.years, fin.rate, fin.type);
-  return '🏦 حاسبة التمويل العقاري (تقديرية)\nسعر العقار: ' + finFmt(fin.price) + ' ريال\nالدفعة المقدمة: ' + finFmt(fin.down) + ' ريال\nمبلغ التمويل: ' + finFmt(P) + ' ريال\nالمدة: ' + fin.years + ' سنة · النسبة: ' + fin.rate + '% (' + (fin.type === 'flat' ? 'ثابتة' : 'متناقصة') + ')\nالقسط الشهري التقديري: ' + finFmt(r.inst) + ' ريال\nإجمالي الأرباح: ' + finFmt(r.profit) + ' ريال\n\nوسطاء المملكة: https://otbi531-stack.github.io/Wasata-/';
+  return '🏦 حاسبة التمويل العقاري (تقديرية)\nسعر العقار: ' + finFmt(fin.price) + ' ريال\nالدفعة المقدمة: ' + finFmt(fin.down) + ' ريال\nمبلغ التمويل: ' + finFmt(P) + ' ريال\nالمدة: ' + fin.years + ' سنة · النسبة: ' + fin.rate + '% (' + (fin.type === 'flat' ? 'ثابتة' : 'متناقصة') + ')\nالقسط الشهري التقديري: ' + finFmt(r.inst) + ' ريال\nإجمالي الأرباح: ' + finFmt(r.profit) + ' ريال\n\nوسطاء المملكة: https://wastaksa.com/';
 }
 ['finPrice', 'finDown', 'finRate', 'finSalary', 'finDebts', 'finDbr', 'finYears'].forEach(id => $(id).addEventListener('input', finRender));
 ['finPrice', 'finDown', 'finSalary', 'finDebts'].forEach(id => $(id).addEventListener('blur', () => { const n = finNum($(id).value); $(id).value = n ? finFmt(n) : ''; }));
@@ -2818,7 +2980,8 @@ const HUBS = {
       { ic: 'i-dev', t: 'ابدأ رحلة التمويل', d: 'اختر مشروعاً ثم بنكاً وأرسل طلبك بموافقتك الصريحة', run: () => rqOpen({ kind: 'project' }) },
       { ic: 'i-doc', t: 'طلباتي', d: 'متابعة طلبات التمويل التي أرسلتها، وحذفها متى شئت', run: () => openMyRequests() },
       { ic: 'i-user', t: 'حسابي وخصوصيتي', d: 'إنشاء حساب لحفظ طلباتك، والشروط وسياسة الخصوصية', run: () => openAcct() },
-      { ic: 'i-user', t: 'الدعم والمساعدة', d: 'نساعدك في أي استفسار عن المنصة', run: () => window.open('https://wa.me/' + SUPPORT_PHONE, '_blank', 'noopener') }
+      { ic: 'i-user', t: 'الدعم والمساعدة', d: 'نساعدك في أي استفسار عن المنصة', run: () => window.open('https://wa.me/' + SUPPORT_PHONE, '_blank', 'noopener') },
+      { ic: 'i-key', t: 'مباشر (ملاك ومشترون)', d: 'اعتماد الملاك والمشترين، وطلبات التواصل، ومقترحات المطابقة (للإدارة)', own: true, run: () => openDirectAdmin() }
     ]]
   ] },
   bank: { title: 'البنوك', intro: 'نسب التمويل وعروض البنوك والحاسبة، ثم التواصل مع مستشاري التمويل لاختيار الأنسب والأفضل نسبة.', secs: [
@@ -3017,7 +3180,7 @@ $('faDelete').addEventListener('click', async () => {
 $('faClose').addEventListener('click', () => $('finAdminOverlay').classList.remove('show'));
 
 // ===== المطورون والمشاريع (الخطوة 3): بيانات يديرها المدير، وصفحات عرض مرتبطة بنسب البنوك =====
-const APP_URL = /^https?:/.test(location.protocol) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://otbi531-stack.github.io/Wasata-/';   // يتبع النطاق الفعلي تلقائياً
+const APP_URL = /^https?:/.test(location.protocol) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://wastaksa.com/';   // يتبع النطاق الفعلي تلقائياً
 let dvList = [], pjList = [];
 const PJ_STATUS = ['قيد البيع على الخارطة', 'قيد الإنشاء', 'جاهز للتسليم', 'تم التسليم'];
 const PJ_TYPES = ['شقق', 'فلل', 'تاون هاوس', 'أراضي', 'عمائر', 'محلات تجارية', 'مكاتب'];
@@ -3460,9 +3623,9 @@ async function rqDelete(id){
 }
 // ----- طلبات التمويل (للإدارة) -----
 function ensureReqAdminSub(){
-  if(raUnsub || !isOwner) return;
+  if(raUnsub || !isOwner || Date.now() - raFailAt < 60000) return;
   ensurePledgesSub();
-  try{ raUnsub = db.collection('financeRequests').onSnapshot(sn => { raReqs = sn.docs.map(d => ({ ...d.data(), id: d.id })); raChanged(); }, e => { console.warn('raReqs', e); raReqs = []; raUnsub = null; raChanged(); }); }catch(e){ console.warn('raReqs-start', e); raUnsub = null; }
+  try{ raUnsub = db.collection('financeRequests').onSnapshot(sn => { raReqs = sn.docs.map(d => ({ ...d.data(), id: d.id })); raChanged(); }, e => { console.warn('raReqs', e); raReqs = []; raUnsub = null; raFailAt = Date.now(); raChanged(); }); }catch(e){ console.warn('raReqs-start', e); raUnsub = null; }
 }
 function raChanged(){ try{ if($('reqAdminOverlay').classList.contains('show')) raRender(); if(view === 'hub') renderHubExtra(); }catch(e){ console.warn('raChanged', e); } }
 function raAdvisorsFor(r){ return rqAdvisorsFor(r); }
@@ -3494,7 +3657,7 @@ async function numberRequests(){
     toast('تم ترقيم ' + todo.length + ' طلب ✅', 4000);
   }catch(e){ fail('number-requests', e); }
 }
-function openReqAdmin(){ if(!isOwner){ toast('هذه الصفحة للإدارة فقط'); return; } ensureReqAdminSub(); raFilter = 'all'; raRender(); $('reqAdminOverlay').classList.add('show'); }
+function openReqAdmin(){ if(!isOwner){ toast('هذه الصفحة للإدارة فقط'); return; } raFailAt = 0; ensureReqAdminSub(); raFilter = 'all'; raRender(); $('reqAdminOverlay').classList.add('show'); }
 $('raClose').addEventListener('click', () => $('reqAdminOverlay').classList.remove('show'));
 $('raFilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if(b){ raFilter = b.dataset.f; raRender(); } });
 $('raBody').addEventListener('click', async e => {
@@ -3509,26 +3672,27 @@ $('raBody').addEventListener('click', async e => {
 const PLEDGE_MEMBER = 'أتعهد أنا الوسيط العقاري بدفع نسبة (0.5)% من قيمة العقار في حال تم البيع لإدارة وسطاء المملكة، والله شهيد على ما أقول.';
 const PLEDGE_CUSTOMER = 'أتعهد أنا العميل بدفع نسبة (0.5)% من قيمة العقار في حال تم الشراء لإدارة وسطاء المملكة، والله شهيد على ما أقول.';
 const PLEDGE_DEVELOPER = 'أتعهد أنا المطور العقاري بدفع نسبة (1)% من قيمة العقار في حال تم البيع لإدارة وسطاء المملكة، والله شهيد على ما أقول.';
+const PLEDGE_BUYER = 'أتعهد أنا المشتري بدفع نسبة (1)% من قيمة العقار في حال تم الشراء لإدارة وسطاء المملكة، والله شهيد على ما أقول.';
 const LEGAL_VER = '2026-10', LEGAL_DRAFT = true;   // LEGAL_DRAFT: اجعلها false بعد المراجعة القانونية
 const LEGAL = {
   terms: { title: 'الشروط والأحكام', secs: [
-    ['1. التعريف بالمنصة', ['«وسطاء المملكة» تطبيق ويب يعرض إعلانات عقارية وطلبات ومشاريع ونسب تمويل، ويُسهّل التواصل بين الوسطاء والمطورين والعملاء والبنوك.', 'المنصة وسيلة عرض وتواصل فقط، وليست طرفاً في أي عقد بيع أو إيجار أو تمويل يُبرم بين المستخدمين.']],
+    ['1. التعريف بالمنصة', ['«وسطاء ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍المملكة» تطبيق ويب يعرض إعلانات عقارية وطلبات ومشاريع ونسب تمويل، ويُسهّل التواصل بين الوسطاء والمطورين والعملاء والبنوك.', 'المنصة وسيلة عرض وتواصل فقط، وليست طرفاً في أي عقد بيع أو إيجار أو تمويل يُبرم بين المستخدمين.']],
     ['2. استخدام المنصة', ['تلتزم بتقديم بيانات صحيحة، وبعدم نشر محتوى مضلل أو مخالف للأنظمة المعمول بها في المملكة العربية السعودية.', 'للإدارة حذف أي محتوى أو إيقاف أي حساب أو عضوية مخالفة دون إشعار مسبق.']],
-    ['3. الإعلانات والوسطاء', ['المعلن مسؤول عن صحة إعلانه وعن حصوله على التراخيص النظامية اللازمة لنشره، ومنها ما تشترطه الجهات المختصة للإعلان والوساطة العقارية.', 'لا تضمن المنصة صحة الإعلانات ولا توافر العقارات المعروضة.']],
+    ['3. الإعلانات والوسطاء', ['المعلن ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍مسؤول عن صحة إعلانه وعن حصوله على التراخيص النظامية اللازمة لنشره، ومنها ما تشترطه الجهات المختصة للإعلان والوساطة العقارية.', 'لا تضمن المنصة صحة الإعلانات ولا توافر العقارات المعروضة.']],
     ['4. نسب التمويل والحاسبة', ['النسب المعروضة تُدخلها إدارة المنصة أو ممثلو البنوك بحسب إعلاناتهم، وهي تقديرية وقد تختلف عند التقديم الفعلي.', 'حاسبة التمويل والأقساط التقديرية للاسترشاد فقط، ولا تُعدّ عرضاً ملزماً ولا استشارة مالية. القرار والموافقة النهائيان للبنك المعني.']],
-    ['5. طلبات التمويل', ['إرسال الطلب يعني موافقتك الصريحة على مشاركة الاسم والجوال وبيانات الطلب مع إدارة المنصة والبنوك والمستشارين الذين اخترتهم أو تُحال إليهم بخصوص طلبك فقط.', 'تستطيع حذف طلبك في أي وقت من «طلباتي»، وهذا يسحب موافقتك.']],
-    ['6. الحسابات والصلاحيات', ['أنت مسؤول عن سرية كلمة مرورك وعن كل نشاط يتم عبر حسابك.', 'تُمنح صلاحيات المطورين وموظفي البنوك بموافقة الإدارة، وتُسحب عند الإخلال بالشروط أو عند انتهاء العلاقة مع الجهة.']],
-    ['7. حدود المسؤولية', ['إلى الحد الذي يسمح به النظام، لا تتحمل المنصة أي خسارة ناتجة عن الاعتماد على الإعلانات أو النسب أو الأقساط التقديرية أو عن أي اتفاق بين الأطراف.']],
-    ['8. الملكية الفكرية', ['شعار المنصة وتصميمها وبرمجياتها محفوظة لها، ويحتفظ كل مستخدم بحقوق المحتوى الذي ينشره ويمنح المنصة ترخيصاً بعرضه داخلها.']],
+    ['5. طلبات التمويل', ['إرسال ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍الطلب يعني موافقتك الصريحة على مشاركة الاسم والجوال وبيانات الطلب مع إدارة المنصة والبنوك والمستشارين الذين اخترتهم أو تُحال إليهم بخصوص طلبك فقط.', 'تستطيع حذف طلبك في أي وقت من «طلباتي»، وهذا يسحب موافقتك.']],
+    ['6. الحسابات والصلاحيات', ['أنت ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍مسؤول عن سرية كلمة مرورك وعن كل نشاط يتم عبر حسابك.', 'تُمنح صلاحيات المطورين وموظفي البنوك بموافقة الإدارة، وتُسحب عند الإخلال بالشروط أو عند انتهاء العلاقة مع الجهة.']],
+    ['7. حدود المسؤولية', ['إلى ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍الحد الذي يسمح به النظام، لا تتحمل المنصة أي خسارة ناتجة عن الاعتماد على الإعلانات أو النسب أو الأقساط التقديرية أو عن أي اتفاق بين الأطراف.']],
+    ['8. الملكية الفكرية', ['تطبيق ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍«وسطاء المملكة» واسمه وشعاره وتصميمه ونصوصه وشيفرته البرمجية ملك للمنصة، ومحمية بأنظمة الملكية الفكرية المعمول بها في المملكة العربية السعودية.', 'لا يجوز نسخ أي منها أو تعديلها أو إعادة نشرها أو استضافتها على موقع أو نطاق آخر أو إجراء هندسة عكسية لها أو استعمال اسم المنصة وشعارها، دون إذن كتابي من الإدارة. وتحتفظ الإدارة بحقها في اتخاذ الإجراءات النظامية ضد المخالف.', 'ويحتفظ كل مستخدم بحقوق المحتوى الذي ينشره، ويمنح المنصة ترخيصاً بعرضه داخلها.']],
     ['9. التعديل والنظام المطبّق', ['يجوز تحديث هذه الشروط، واستمرار استخدامك بعد التحديث يعني قبولك لها.', 'تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص الجهات القضائية المختصة فيها بالنظر في أي نزاع.']]
   ] },
   privacy: { title: 'سياسة الخصوصية', secs: [
-    ['1. البيانات التي نجمعها', ['بيانات الحساب: البريد الإلكتروني والاسم عند إنشاء حساب.', 'إقرار التعهد (للعميل والمطور): نوعه ونسبته ونصه ووقت موافقتك مع معرّف حسابك.', 'بيانات الطلبات: الاسم ورقم الجوال وبيانات العقار والتمويل (السعر والدفعة والمدة) والوقت المفضل للتواصل والملاحظة ووقت موافقتك.', 'بيانات الوسطاء: الاسم والجوال ورقم الترخيص عند طلب العضوية.', 'بيانات تقنية: معرّف مجهول للجهاز، وتفضيلاتك (المفضلة وآخر بحث) تُحفظ في متصفحك.', 'لا نطلب راتبك ولا رقم هويتك.']],
-    ['2. لماذا نستخدمها', ['لتشغيل الخدمة، وللتواصل معك بخصوص طلبك، ولتحسين المنصة، وللالتزام بالأنظمة.']],
+    ['1. البيانات التي نجمعها', ['بيانات الحساب: البريد الإلكتروني والاسم عند إنشاء حساب.', 'إقرار التعهد (للعميل والمطور): نوعه ونسبته ونصه ووقت موافقتك مع معرّف حسابك.', 'قناة «مباشر»: بيانات المالك والمشتري (الاسم والجوال والعقار أو الطلب) تُحفظ بموافقتهما، ولا يرى أحدهما جوال الآخر إلا بقبول طلب التواصل، وتعتمد الإدارة كل منهما قبل ظهوره وتحتفظ بسجل القبول.', 'بيانات الطلبات: الاسم ورقم الجوال وبيانات العقار والتمويل (السعر والدفعة والمدة) والوقت المفضل للتواصل والملاحظة ووقت موافقتك.', 'بيانات الوسطاء: الاسم والجوال ورقم الترخيص عند طلب العضوية.', 'بيانات تقنية: معرّف مجهول للجهاز، وتفضيلاتك (المفضلة وآخر بحث) تُحفظ في متصفحك.', 'لا نطلب راتبك ولا رقم هويتك.']],
+    ['2. لماذا نستخدمها', ['لتشغيل ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍الخدمة، وللتواصل معك بخصوص طلبك، ولتحسين المنصة، وللالتزام بالأنظمة.']],
     ['3. مع من نشاركها', ['لا نبيع بياناتك. لا يطّلع على طلبك إلا أنت وإدارة المنصة، ولا نشاركه مع بنك أو مستشار إلا من اخترتَهم أو من تُحيل الإدارة طلبك إليهم بموافقتك. وطلب الاهتمام بمشروع يصل إلى المطور صاحب المشروع بموافقتك.', 'نستخدم خدمات Google Firebase لاستضافة البيانات وتسجيل الدخول.']],
     ['4. مدة الاحتفاظ والحذف', ['نحتفظ بالبيانات بالقدر اللازم لتقديم الخدمة. تستطيع حذف طلباتك وحسابك وبياناتك في أي وقت من «حسابي» ← «حذف حسابي وبياناتي».']],
     ['5. حقوقك', ['لك حق الاطلاع على بياناتك وتصحيحها وحذفها وسحب موافقتك والاعتراض على معالجتها، عبر التواصل مع الدعم.']],
-    ['6. حماية البيانات', ['نقيّد الوصول إلى البيانات بقواعد صلاحيات على الخادم، لكن لا توجد وسيلة نقل أو تخزين آمنة بالكامل.']],
+    ['6. حماية البيانات', ['نقيّد ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍الوصول إلى البيانات بقواعد صلاحيات على الخادم، لكن لا توجد وسيلة نقل أو تخزين آمنة بالكامل.']],
     ['7. التخزين المحلي', ['نستخدم التخزين المحلي في المتصفح لحفظ تفضيلاتك وحالة دخولك، ولا نستخدم ملفات تعريف ارتباط إعلانية.', 'قد تتضمن الإعلانات والمشاريع روابط فيديو من منصات خارجية (مثل يوتيوب). ولا يُحمَّل المشغّل إلا عند ضغطك على الفيديو، وتنطبق حينها سياسة تلك المنصة.']],
     ['8. الفئة العمرية', ['الخدمة موجهة لمن بلغ 18 عاماً فأكثر.']],
     ['9. التواصل والتحديث', ['لأي استفسار أو طلب بخصوص بياناتك تواصل مع الدعم. قد نحدّث هذه السياسة، وسنعرض تاريخ آخر تحديث.']]
@@ -3918,12 +4082,13 @@ $('leadOverlay').addEventListener('click', e => { if(e.target.closest('#ldBack, 
 $('leadOverlay').addEventListener('input', e => { if(!ld) return; const m = { ldName: 'name', ldPhone: 'phone', ldNote: 'note' }[e.target.id]; if(m) ld[m] = e.target.value; });
 $('leadOverlay').addEventListener('change', e => { if(!ld) return; if(e.target.id === 'ldTime') ld.time = e.target.value; if(e.target.id === 'ldConsent') ld.consent = e.target.checked; });
 // ----- صندوق العملاء المهتمين (المطور المعتمد: مشاريعه فقط، والإدارة: الكل) -----
+let ldFailAt = 0, raFailAt = 0;   // بعد فشل اشتراك لا نعيده تلقائياً خلال دقيقة (يمنع حلقة طلبات إن لم تُنشر القواعد)
 function ensureLeadsSub(){
   const key = isOwner ? 'all' : (myRole && myRole.role === 'developer' ? 'dev:' + myRole.org : '');
-  if(!key) return false; if(ldUnsub && ldScope === key) return true;
+  if(!key) return false; if(ldUnsub && ldScope === key) return true; if(Date.now() - ldFailAt < 60000) return true;
   if(ldUnsub){ try{ ldUnsub(); }catch{} ldUnsub = null; } ldScope = key;
   try{ const q = isOwner ? db.collection('projectLeads') : db.collection('projectLeads').where('devId', '==', myRole.org);
-    ldUnsub = q.onSnapshot(sn => { ldItems = sn.docs.map(d => ({ ...d.data(), id: d.id })); ldChanged(); }, e => { console.warn('leads', e); ldItems = []; ldUnsub = null; ldScope = ''; ldChanged(); });
+    ldUnsub = q.onSnapshot(sn => { ldItems = sn.docs.map(d => ({ ...d.data(), id: d.id })); ldChanged(); }, e => { console.warn('leads', e); ldItems = []; ldUnsub = null; ldScope = ''; ldFailAt = Date.now(); ldChanged(); });
   }catch(e){ console.warn('leads-start', e); ldUnsub = null; ldScope = ''; }
   return true;
 }
@@ -3953,6 +4118,7 @@ function ldRender(){
   $('lsBody').innerHTML = list.length ? list.map(ldCard).join('') : '<div class="hub-intro">' + (all.length ? 'لا طلبات بهذه الحالة.' : 'لا يوجد عملاء مهتمون بعد. يظهرون هنا حين يضغط العميل «أنا مهتم» في صفحة مشروعك.') + '</div>';
 }
 function openLeads(){
+  ldFailAt = 0;
   if(!ensureLeadsSub()){ toast('هذا القسم للمطورين المعتمدين. لتسجيل شركتك اختر «تسجيل مطور جديد».', 5000); return; }
   ldFilter = 'all'; ldRender(); $('leadsOverlay').classList.add('show');
 }
@@ -3980,7 +4146,7 @@ function partnerTickers(hub){
 }
 
 // ===== التعهدات: العميل (0.5%) عند الدخول، والمطور (1%) عند التسجيل. تعهد الوسيط في نموذج عضويته =====
-const PLEDGES = { customer: { title: 'تعهد العميل', text: PLEDGE_CUSTOMER, rate: 0.5, ok: 'دخول' }, developer: { title: 'تعهد المطور', text: PLEDGE_DEVELOPER, rate: 1, ok: 'متابعة التسجيل' } };
+const PLEDGES = { customer: { title: 'تعهد العميل', text: PLEDGE_CUSTOMER, rate: 0.5, ok: 'دخول' }, developer: { title: 'تعهد المطور', text: PLEDGE_DEVELOPER, rate: 1, ok: 'متابعة التسجيل' }, buyer: { title: 'تعهد المشتري', text: PLEDGE_BUYER, rate: 1, ok: 'دخول' } };
 const PLEDGE_LS = 'wasata_pledges_v1';
 let plResolve = null, plKind = '', plMap = {}, plSub = false;
 function pledgeStore(){ try{ return JSON.parse(localStorage.getItem(PLEDGE_LS) || '{}') || {}; }catch{ return {}; } }
@@ -4018,7 +4184,7 @@ function ensurePledgesSub(){
   if(plSub || !isOwner) return; plSub = true;
   try{ db.collection('pledges').onSnapshot(sn => { plMap = {}; sn.docs.forEach(d => { plMap[d.id] = d.data(); }); try{ if($('roleAdminOverlay').classList.contains('show')) rlRender(); if($('reqAdminOverlay').classList.contains('show')) raRender(); }catch{} }, e => { console.warn('pledges', e); plMap = {}; plSub = false; }); }catch(e){ plSub = false; }
 }
-const plTag = (u, kind) => { const x = plMap[u + '_' + kind]; return x ? '<span style="color:#245a2c">☑️ تعهد ' + (kind === 'developer' ? 'المطور' : 'العميل') + ' (' + x.rate + '%) · ' + rqDate(x.at) + '</span>' : '<span style="color:#a15c00">⚠️ لا تعهد مسجَّل</span>'; };
+const plTag = (u, kind) => { const x = plMap[u + '_' + kind]; return x ? '<span style="color:#245a2c">☑️ تعهد ' + (kind === 'developer' ? 'المطور' : kind === 'buyer' ? 'المشتري' : 'العميل') + ' (' + x.rate + '%) · ' + rqDate(x.at) + '</span>' : '<span style="color:#a15c00">⚠️ لا تعهد مسجَّل</span>'; };
 
 // ===== المفضلة (نجمة) + عارض الصور (زر رجوع سفلي وعدّاد) =====
 function favSvg(on){ return '<svg class="ic' + (on ? ' on' : '') + '"><use href="#i-star"/></svg>'; }
@@ -4038,6 +4204,248 @@ document.addEventListener('click', e => {
   const img = e.target.closest('.gallery img, .pg-gal img, .card > img'); if(!img || $('photoViewer').contains(img)) return;
   const box = img.closest('.gallery, .pg-gal'), imgs = box ? [...box.querySelectorAll('img')] : [img];
   openPhotoViewer(imgs.map(x => x.getAttribute('src')), Math.max(0, imgs.indexOf(img)));
+});
+
+// ===== معاينة الألوان: شريط للمقارنة بلمسة (يظهر فقط بعد ?theme=، وزر ✕ ينهي المعاينة ويمسحها) =====
+(function themeBar(){
+  let on = false; try{ on = localStorage.getItem('wasata_theme_bar') === '1'; }catch{}
+  if(!on) return;
+  const TH = [['', 'الحالي'], ['gold', 'ذهبي'], ['graphite', 'رصاصي'], ['luxe', 'ذهبي + رصاصي']], bar = document.createElement('div'); bar.id = 'themeBar';
+  const cur = () => document.documentElement.getAttribute('data-theme') || '';
+  const paint = () => { bar.innerHTML = '<span>معاينة الألوان</span>' + TH.map(([k, t]) => '<button type="button" data-t="' + k + '" class="' + (cur() === k ? 'on' : '') + '">' + t + '</button>').join('') + '<button type="button" data-t="__end" class="end" aria-label="إنهاء المعاينة">✕</button>'; };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-t]'); if(!b) return; const k = b.dataset.t;
+    if(k === '__end'){ try{ localStorage.removeItem('wasata_theme'); localStorage.removeItem('wasata_theme_bar'); }catch{} document.documentElement.removeAttribute('data-theme'); bar.remove(); return; }
+    if(k) document.documentElement.setAttribute('data-theme', k); else document.documentElement.removeAttribute('data-theme');
+    try{ if(k) localStorage.setItem('wasata_theme', k); else localStorage.removeItem('wasata_theme'); }catch{}
+    paint();
+  });
+  paint(); document.body.appendChild(bar);
+})();
+
+// ===== قناة «مباشر (بلا وسيط)»: مالك ومشترٍ، بتعهدين منفصلين ومدخلين منفصلين، ولا تتداخل مع الوسطاء والمطورين والبنوك والباحثين =====
+// المالك: بلا تعهد ولا عمولة. المشتري: تعهد 1%. تعتمد الإدارة كل منهما، ولا يرى أحدهما جوال الآخر إلا بقبول المالك طلب التواصل.
+const D_ROLE_KEY = 'wasata_direct_role_v1', D_KINDS = ['أرض سكنية', 'أرض تجارية', 'أرض زراعية', 'فيلا', 'شقة', 'عمارة', 'محل أو معرض', 'استراحة أو مزرعة', 'أخرى'], D_TENURE = ['تمليك', 'إيجار', 'استثمار', 'أخرى'];
+let dRole = '', dTab = '', dSubs = {}, dData = {}, dErr = {}, dContacts = {}, dEditId = null, dF = { kind: '', city: '' }, dmTab = 'props', dmSubs = {}, dmData = {};
+const D_ST = { pending: ['بانتظار الاعتماد', 's-new'], approved: ['معتمد', 's-contacted'], rejected: ['مرفوض', 's-closed'], accepted: ['تم القبول', 's-contacted'] };
+const dChip = (st, hidden) => hidden ? '<span class="rq-st s-closed">مخفي</span>' : '<span class="rq-st ' + (D_ST[st] || ['', ''])[1] + '">' + ((D_ST[st] || [st])[0]) + '</span>';
+const dLChip = st => '<span class="rq-st ' + ({ pending: 's-new', accepted: 's-contacted', rejected: 's-closed' }[st] || '') + '">' + ({ pending: 'بانتظار رد المالك', accepted: 'تم القبول', rejected: 'رفضه المالك' }[st] || st) + '</span>';
+const dBudget = t => { const n = priceNum(t); return n && n > 0 ? n : null; };
+// ----- الدخول -----
+function openDirectChoice(){ $('directChoiceOverlay').classList.add('show'); }
+async function enterDirect(role){
+  if(role === 'buyer' && !pledged('buyer') && !(await askPledge('buyer'))) return;
+  dRole = role; try{ localStorage.setItem(D_ROLE_KEY, role); }catch{}
+  Object.keys(dSubs).forEach(k => { if(dSubs[k] === 'err'){ dSubs[k] = null; dErr[k] = ''; } });   // محاولة جديدة بعد خطأ سابق
+  $('directChoiceOverlay').classList.remove('show'); dTab = role === 'owner' ? 'props' : 'browse';
+  $('directOverlay').classList.add('show'); if(role === 'buyer') syncPledges(); dRender();
+}
+$('welcomeDirectBtn').addEventListener('click', () => { let r = ''; try{ r = localStorage.getItem(D_ROLE_KEY) || ''; }catch{} if(r === 'owner' || r === 'buyer') enterDirect(r); else openDirectChoice(); });
+$('dcOwner').addEventListener('click', () => enterDirect('owner'));
+$('dcBuyer').addEventListener('click', () => enterDirect('buyer'));
+$('dcCancel').addEventListener('click', () => $('directChoiceOverlay').classList.remove('show'));
+$('dBack').addEventListener('click', () => $('directOverlay').classList.remove('show'));
+// ----- الاشتراكات (بحسب الدور) -----
+function dSubQ(k, q, mapper){
+  if(dSubs[k]) return;
+  try{ dSubs[k] = q.onSnapshot(sn => { dData[k] = mapper(sn); dErr[k] = ''; dRender(); }, e => { console.warn('direct', k, e); dErr[k] = String((e && e.code) || e); dData[k] = k === 'buyerProfile' || k === 'ownerProfile' ? null : []; dSubs[k] = 'err'; dRender(true); }); }catch(e){ console.warn('direct-sub', k, e); dSubs[k] = 'err'; }
+}
+const dList = sn => sn.docs.map(d => ({ ...d.data(), id: d.id })), dDoc = sn => sn.exists ? { ...sn.data(), id: sn.id } : null;
+function dStart(){
+  if(!db || !uid) return;
+  if(dRole === 'owner'){ dSubQ('myProps', db.collection('dProps').where('ownerId', '==', uid), dList); dSubQ('inLinks', db.collection('dLinks').where('ownerId', '==', uid), dList); dSubQ('ownerProfile', db.collection('dOwners').doc(uid), dDoc); }
+  else if(dRole === 'buyer'){ dSubQ('buyerProfile', db.collection('dBuyers').doc(uid), dDoc); dSubQ('outLinks', db.collection('dLinks').where('buyerId', '==', uid), dList);
+    if(dData.buyerProfile && dData.buyerProfile.status === 'approved') dSubQ('browse', db.collection('dProps').where('status', '==', 'approved').where('active', '==', true), dList); }
+}
+function dContactOf(l, side){
+  const key = l.id + '__' + (side === 'owner' ? l.buyerId : l.ownerId); if(key in dContacts) return dContacts[key];
+  dContacts[key] = null;
+  db.collection('dLinkContacts').doc(key).get().then(s => { dContacts[key] = s.exists ? s.data() : false; dRender(true); }).catch(e => { console.warn('dContact', e); dContacts[key] = false; dRender(true); });
+  return null;
+}
+// ----- العرض -----
+function dRender(soft){
+  if(!$('directOverlay').classList.contains('show')) return;
+  dStart();
+  const pendingIn = (dData.inLinks || []).filter(l => l.status === 'pending').length;
+  const T = dRole === 'owner' ? [['props', 'عقاراتي'], ['in', 'الطلبات' + (pendingIn ? ' <span class="tb">' + pendingIn + '</span>' : '')]] : [['browse', 'العقارات'], ['mine', 'طلبي'], ['links', 'طلباتي']];
+  if(!T.some(t => t[0] === dTab)) dTab = T[0][0];
+  $('dTitle').textContent = dRole === 'owner' ? '🤝 مباشر · مالك' : '🤝 مباشر · مشتري';
+  $('dTabs').innerHTML = T.map(([k, t]) => '<button type="button" data-dtab="' + k + '" class="' + (dTab === k ? 'on' : '') + '">' + t + '</button>').join('');
+  const st = $('dBody').scrollTop;
+  $('dBody').innerHTML = ({ props: dViewProps, in: dViewIn, browse: dViewBrowse, mine: dViewMine, links: dViewLinks })[dTab]() + '<div class="pg-actions" style="margin-top:12px"><button type="button" data-dact="switch">🔁 تبديل (مالك / مشتري)</button></div>';
+  $('dBody').scrollTop = st;
+}
+const dErrCard = k => dErr[k] ? '<div class="nt-card">تعذّر التحميل (' + esc(dErr[k]) + '). تأكد من نشر قواعد Firebase الجديدة، ثم حدّث الصفحة.</div>' : '';
+const dTitleOf = p => esc(p.kind || 'عقار') + ' · ' + esc(p.city || '') + (p.neighborhood ? ' - ' + esc(p.neighborhood) : '');
+const dMetaOf = p => (p.area ? esc(p.area) + ' م²' : '') + (p.area && p.price ? ' · ' : '') + (p.price ? esc(p.price) : '');
+function dPropCard(p, mine){
+  const acts = mine ? '<div class="pg-actions pg-row2" style="margin-top:8px"><button type="button" data-dact="prop-edit" data-id="' + esc(p.id) + '">✏️ تعديل</button>' + (p.status === 'approved' ? '<button type="button" data-dact="prop-toggle" data-id="' + esc(p.id) + '">' + (p.active === false ? '👁 إظهار' : '🙈 إخفاء') + '</button>' : '') + '<button type="button" data-dact="prop-del" data-id="' + esc(p.id) + '">🗑 حذف</button></div>' : '';
+  const hint = mine && p.status === 'pending' ? '<div class="picker-hint">تراجعها الإدارة قبل أن تظهر للمشترين. وتعديلك لها يعيدها للاعتماد.</div>' : (mine && p.status === 'rejected' ? '<div class="picker-hint">رفضتها الإدارة. عدّلها وأعد إرسالها.</div>' : '');
+  return '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + dTitleOf(p) + '</b><span class="fl-prod">🔑 مالك مباشر' + (dMetaOf(p) ? ' · ' + dMetaOf(p) : '') + '</span></div>' + (mine ? dChip(p.status, p.status === 'approved' && p.active === false) : '') + '</div>' + (p.note ? '<div class="fl-note">' + esc(p.note) + '</div>' : '') + hint + acts + '</div>';
+}
+function dViewProps(){
+  const L = (dData.myProps || []).slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  return '<div class="hub-intro" style="margin-bottom:10px">سجّل عقارك ليراه المشترون المعتمدون <b>بلا اسمك وجوالك</b>. لا يصلهم جوالك إلا إذا قبلتَ طلبهم. وتعتمد الإدارة كل عقار قبل ظهوره، ولا يلزمك أي تعهد أو عمولة.</div><div class="pg-actions" style="margin:0 0 10px"><button type="button" class="main" data-dact="prop-new">+ أضف عقارك</button></div>' + dErrCard('myProps') + (L.length ? L.map(p => dPropCard(p, true)).join('') : (dErr.myProps ? '' : '<div class="nt-card">لم تضف عقارات بعد.</div>'));
+}
+function dLinkCard(l, side){
+  const who = side === 'owner' ? 'مشترٍ: ' + esc(l.buyerSummary || '') : esc(l.propSummary || '');
+  let body = '';
+  if(l.status === 'accepted'){
+    const c = dContactOf(l, side);
+    body = c ? '<div class="ow-contact"><b>' + esc(c.name) + '</b> · ' + esc(c.phone) + '</div><div class="ad-actions" style="margin-top:8px"><a href="' + esc(pgWaTo(c.phone, 'مرحباً، تواصلت معك عبر قناة «مباشر» في تطبيق وسطاء المملكة بخصوص ' + (l.propSummary || 'العقار') + '.')) + '" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-chat"/></svg>واتساب</a><a href="tel:' + esc(cleanPhone(c.phone)) + '"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a></div>' + (side === 'buyer' ? '<div class="picker-hint">يسري تعهدك المسجَّل (1%) لإدارة وسطاء المملكة على هذا العقار.</div>' : '')
+      : (c === false ? '<div class="picker-hint">تعذّر عرض بيانات التواصل. حدّث الصفحة.</div>' : '<div class="picker-hint">جارٍ تحميل بيانات التواصل...</div>');
+  }else if(l.status === 'pending'){
+    body = side === 'owner' ? '<div class="pg-actions pg-row2" style="margin-top:8px"><button type="button" class="main" data-dact="accept" data-id="' + esc(l.id) + '">✅ قبول</button><button type="button" data-dact="reject" data-id="' + esc(l.id) + '">✖ رفض</button></div>'
+      : '<div class="picker-hint">بانتظار رد المالك.</div><div class="pg-actions" style="margin-top:6px"><button type="button" data-dact="withdraw" data-id="' + esc(l.id) + '">↩ سحب الطلب</button></div>';
+  }
+  return '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + who + '</b><span class="fl-prod">' + (side === 'owner' ? esc(l.propSummary || '') + ' · ' : '') + finRel(l.createdAt) + '</span></div>' + dLChip(l.status) + '</div>' + body + '</div>';
+}
+function dViewIn(){
+  const L = (dData.inLinks || []).slice().sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1) || (b.createdAt || 0) - (a.createdAt || 0));
+  return '<div class="hub-intro" style="margin-bottom:10px">طلبات المشترين المعتمدين للتواصل معك. عند القبول فقط يظهر لك جوالهم ويظهر جوالك لهم.</div>' + dErrCard('inLinks') + (L.length ? L.map(l => dLinkCard(l, 'owner')).join('') : '<div class="nt-card">لا توجد طلبات بعد.</div>');
+}
+function dViewBrowse(){
+  const b = dData.buyerProfile;
+  if(!b) return '<div class="hub-intro">أنشئ طلبك أولاً (نوع العقار والمدينة والميزانية) لتتصفح عقارات الملاك، وتعتمده الإدارة.</div><div class="pg-actions" style="margin-top:10px"><button type="button" class="main" data-dact="buyer-edit">+ أنشئ طلبك</button></div>' + dErrCard('buyerProfile');
+  if(b.status !== 'approved') return '<div class="nt-card">' + (b.status === 'rejected' ? 'لم تعتمد الإدارة طلبك. عدّله وأعد إرساله من «طلبي».' : 'طلبك بانتظار اعتماد الإدارة. ستظهر لك العقارات بعد اعتماده.') + '</div>';
+  const all = dData.browse || [], kinds = [...new Set(all.map(o => o.kind).filter(Boolean))], cities = [...new Set(all.map(o => o.city).filter(Boolean))];
+  const list = all.filter(o => (!dF.kind || o.kind === dF.kind) && (!dF.city || o.city === dF.city)).sort((a, c) => (c.updatedAt || 0) - (a.updatedAt || 0));
+  const opt = (arr, cur, z) => '<option value="">' + z + '</option>' + arr.map(x => '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
+  const filters = all.length ? '<div class="ow-filters"><select data-dfilter="kind">' + opt(kinds, dF.kind, 'كل الأنواع') + '</select><select data-dfilter="city">' + opt(cities, dF.city, 'كل المدن') + '</select></div>' : '';
+  const card = p => { const l = (dData.outLinks || []).find(x => x.propId === p.id); return dPropCard(p, false).replace(/<\/div>$/, (l ? '<div style="margin-top:8px">' + dLChip(l.status) + '</div>' : '<div class="pg-actions" style="margin-top:8px"><button type="button" class="main" data-dact="request" data-id="' + esc(p.id) + '">🤝 اطلب التواصل</button></div>') + '</div>'); };
+  return '<div class="hub-intro" style="margin-bottom:10px">عقارات من ملاكها مباشرة بلا بيانات تواصل. اطلب التواصل فيصل طلبك للمالك، وعند قبوله يظهر لك جواله. ويسري تعهدك (1%) لإدارة وسطاء المملكة.</div>' + filters + dErrCard('browse') + (list.length ? list.map(card).join('') : '<div class="nt-card">' + (all.length ? 'لا نتائج بهذه التصفية.' : 'لا توجد عقارات معتمدة حالياً.') + '</div>');
+}
+const dBuyerSummary = b => [b.kind, b.city, b.budget ? 'ميزانية ' + b.budget : '', b.tenure].filter(Boolean).join(' · ').slice(0, 190);
+function dViewMine(){
+  const b = dData.buyerProfile;
+  if(!b) return '<div class="hub-intro">لم تنشئ طلبك بعد.</div><div class="pg-actions" style="margin-top:10px"><button type="button" class="main" data-dact="buyer-edit">+ أنشئ طلبك</button></div>' + dErrCard('buyerProfile');
+  return '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + esc(b.kind || '') + ' · ' + esc(b.city || '') + '</b><span class="fl-prod">' + (b.budget ? 'ميزانية ' + esc(b.budget) + ' · ' : '') + esc(b.tenure || '') + (b.area ? ' · ' + esc(b.area) + ' م²' : '') + '</span></div>' + dChip(b.status) + '</div>' + (b.note ? '<div class="fl-note">' + esc(b.note) + '</div>' : '') + '<div class="picker-hint">جوالك (' + esc(b.phone || '') + ') محفوظ ولا يراه المالك إلا إذا قبل طلبك. وتعديل الطلب يعيده للاعتماد.</div><div class="pg-actions" style="margin-top:8px"><button type="button" data-dact="buyer-edit">✏️ تعديل</button></div></div>';
+}
+function dViewLinks(){
+  const L = (dData.outLinks || []).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return dErrCard('outLinks') + (L.length ? L.map(l => dLinkCard(l, 'buyer')).join('') : '<div class="nt-card">لم تطلب التواصل مع أي مالك بعد.</div>');
+}
+// ----- النماذج -----
+const dCityOpts = z => '<option value="">' + z + '</option>' + CITIES.map(c => '<option>' + c + '</option>').join('');
+function dForm(title, html){ $('dfTitle').textContent = title; $('dfBody').innerHTML = html; $('dFormOverlay').classList.add('show'); }
+const dField = (lbl, inner) => '<div class="field"><label>' + lbl + '</label>' + inner + '</div>';
+function dOpenPropForm(id){
+  dEditId = id || null; const p = id ? (dData.myProps || []).find(x => x.id === id) : null, o = dData.ownerProfile || {};
+  dForm(id ? 'تعديل العقار' : 'أضف عقارك',
+    dField('نوع العقار', '<select id="dfKind"><option value="">اختر</option>' + D_KINDS.map(k => '<option' + (p && p.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>')
+    + dField('المدينة', '<select id="dfCity">' + dCityOpts('اختر المدينة').replace('<option>' + (p ? p.city : '\u0000') + '</option>', '<option selected>' + (p ? p.city : '') + '</option>') + '</select>')
+    + dField('الحي (اختياري)', '<input type="text" id="dfHood" maxlength="60" value="' + esc(p ? p.neighborhood || '' : '') + '">')
+    + dField('المساحة بالمتر (اختياري)', '<input type="text" id="dfArea" inputmode="numeric" maxlength="20" value="' + esc(p ? p.area || '' : '') + '">')
+    + dField('السعر المطلوب (اختياري)', '<input type="text" id="dfPrice" maxlength="40" placeholder="مثال: 900,000 ريال" value="' + esc(p ? p.price || '' : '') + '">')
+    + dField('وصف مختصر (اختياري)', '<input type="text" id="dfNote" maxlength="300" value="' + esc(p ? p.note || '' : '') + '">')
+    + '<div class="picker-hint">بيانات تواصلك لا تظهر للمشترين إلا إذا قبلتَ طلبهم.</div>'
+    + dField('اسمك', '<input type="text" id="dfName" maxlength="60" value="' + esc(o.name || '') + '">') + dField('جوالك', '<input type="text" id="dfPhone" inputmode="tel" maxlength="20" placeholder="05xxxxxxxx" value="' + esc(o.phone || '') + '">')
+    + '<div class="field"><label class="oath-check"><input type="checkbox" id="dfConsent"> أقرّ بصحة بيانات العقار وأنني مالكه أو مفوَّض عنه، وأوافق على إظهاره للمشترين المعتمدين، وعلى إظهار جوالي لمن أقبل طلبه.</label></div>'
+    + '<div class="modal-actions"><button class="btn-cancel" id="dfCancel" type="button">إلغاء</button><button class="btn-save" id="dfSaveProp" type="button">إرسال للاعتماد</button></div>');
+  if(p && p.city) $('dfCity').value = p.city;
+}
+async function dSaveProp(){
+  const kind = $('dfKind').value, city = $('dfCity').value, name = $('dfName').value.trim(), phone = cleanPhone($('dfPhone').value.trim());
+  if(!kind){ toast('اختر نوع العقار'); return; } if(!city){ toast('اختر المدينة'); return; } if(name.length < 2){ toast('اكتب اسمك'); return; } if(!phone){ toast('اكتب رقم جوال صحيح'); return; }
+  if(!$('dfConsent').checked){ toast('يلزم الإقرار والموافقة', 4000); return; } if(!uid){ toast('تعذّر التحقق من الجهاز. حدّث الصفحة'); return; }
+  const now = Date.now(), id = dEditId || db.collection('dProps').doc().id;
+  const d = { ownerId: uid, kind, city, neighborhood: $('dfHood').value.trim().slice(0, 60), area: $('dfArea').value.trim().slice(0, 20), price: $('dfPrice').value.trim().slice(0, 40), note: $('dfNote').value.trim().slice(0, 300), status: 'pending', consent: true, consentAt: now, updatedAt: now };
+  if(!dEditId){ d.active = true; d.createdAt = now; }
+  try{ const b = db.batch(); b.set(db.collection('dProps').doc(id), d, { merge: true }); b.set(db.collection('dOwners').doc(uid), { name, phone, consent: true, consentAt: now, updatedAt: now }, { merge: true }); await b.commit(); $('dFormOverlay').classList.remove('show'); toast('أُرسل للاعتماد ✅', 4000); }
+  catch(e){ console.error(e); toast(/permission/i.test(String((e && e.code) || e)) ? 'تعذّر الحفظ: انشر قواعد Firebase الجديدة' : 'تعذّر الحفظ، حاول مجدداً', 5000); }
+}
+function dOpenBuyerForm(){
+  const b = dData.buyerProfile || {};
+  dForm(b.id ? 'تعديل طلبك' : 'أنشئ طلبك',
+    dField('اسمك', '<input type="text" id="dfName" maxlength="60" value="' + esc(b.name || '') + '">') + dField('جوالك', '<input type="text" id="dfPhone" inputmode="tel" maxlength="20" placeholder="05xxxxxxxx" value="' + esc(b.phone || '') + '">')
+    + dField('نوع العقار المطلوب', '<select id="dfKind"><option value="أي نوع">أي نوع</option>' + D_KINDS.map(k => '<option' + (b.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>')
+    + dField('المدينة', '<select id="dfCity"><option value="أي مدينة">أي مدينة</option>' + CITIES.map(c => '<option' + (b.city === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select>')
+    + dField('الميزانية (اختياري)', '<input type="text" id="dfBudget" maxlength="40" placeholder="مثال: 1,000,000 ريال" value="' + esc(b.budget || '') + '">')
+    + dField('المساحة المطلوبة (اختياري)', '<input type="text" id="dfArea" maxlength="20" value="' + esc(b.area || '') + '">')
+    + dField('نوع التعاقد', '<select id="dfTenure">' + D_TENURE.map(t => '<option' + (b.tenure === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>')
+    + dField('ملاحظات (اختياري)', '<input type="text" id="dfNote" maxlength="300" value="' + esc(b.note || '') + '">')
+    + '<div class="field"><label class="oath-check"><input type="checkbox" id="dfConsent"> أوافق على أن تراجع الإدارة طلبي، وعلى إظهار جوالي لمن يقبل طلبي من الملاك. وتعهدي بنسبة (1)% لإدارة وسطاء المملكة سارٍ.</label></div>'
+    + '<div class="modal-actions"><button class="btn-cancel" id="dfCancel" type="button">إلغاء</button><button class="btn-save" id="dfSaveBuyer" type="button">إرسال للاعتماد</button></div>');
+}
+async function dSaveBuyer(){
+  const name = $('dfName').value.trim(), phone = cleanPhone($('dfPhone').value.trim());
+  if(name.length < 2){ toast('اكتب اسمك'); return; } if(!phone){ toast('اكتب رقم جوال صحيح'); return; } if(!$('dfConsent').checked){ toast('يلزم الموافقة', 4000); return; } if(!uid){ toast('تعذّر التحقق من الجهاز. حدّث الصفحة'); return; }
+  const now = Date.now(), old = dData.buyerProfile;
+  const d = { buyerId: uid, name, phone, kind: $('dfKind').value, city: $('dfCity').value, budget: $('dfBudget').value.trim().slice(0, 40), area: $('dfArea').value.trim().slice(0, 20), tenure: $('dfTenure').value, note: $('dfNote').value.trim().slice(0, 300), status: 'pending', consent: true, consentAt: now, updatedAt: now };
+  if(!old) d.createdAt = now;
+  try{ await syncPledges(); await db.collection('dBuyers').doc(uid).set(d, { merge: true }); $('dFormOverlay').classList.remove('show'); toast('أُرسل للاعتماد ✅', 4000); }
+  catch(e){ console.error(e); toast(/permission/i.test(String((e && e.code) || e)) ? 'تعذّر الحفظ: تأكد من تسجيل تعهدك ونشر قواعد Firebase' : 'تعذّر الحفظ، حاول مجدداً', 5000); }
+}
+// ----- طلب التواصل وقبوله -----
+async function dRequest(propId){
+  const p = (dData.browse || []).find(x => x.id === propId), b = dData.buyerProfile; if(!p || !b || b.status !== 'approved') return;
+  if(!pledged('buyer') && !(await askPledge('buyer'))) return;
+  try{
+    await syncPledges(); const id = uid + '_' + propId, now = Date.now();
+    await db.collection('dLinks').doc(id).set({ propId, ownerId: p.ownerId, buyerId: uid, status: 'pending', propSummary: ((p.kind || '') + ' · ' + (p.city || '') + (p.neighborhood ? ' - ' + p.neighborhood : '')).slice(0, 150), buyerSummary: dBuyerSummary(b), createdAt: now });
+    await db.collection('dLinkContacts').doc(id + '__' + uid).set({ linkId: id, uid, name: b.name, phone: b.phone, updatedAt: now });
+    toast('أُرسل طلبك للمالك ✅ ويصلك رده في «طلباتي»', 4500);
+  }catch(e){ console.error(e); toast(/permission/i.test(String((e && e.code) || e)) ? 'تعذّر الإرسال: تأكد من تسجيل تعهدك ونشر قواعد Firebase' : 'تعذّر الإرسال، حاول مجدداً', 5000); }
+}
+async function dDecide(id, ok){
+  const l = (dData.inLinks || []).find(x => x.id === id); if(!l || l.status !== 'pending') return;
+  try{
+    if(ok){ const o = dData.ownerProfile; if(!o){ toast('أضف عقارك أولاً لتحفظ بيانات تواصلك', 4500); return; } await db.collection('dLinkContacts').doc(id + '__' + uid).set({ linkId: id, uid, name: o.name, phone: o.phone, updatedAt: Date.now() }); }
+    await db.collection('dLinks').doc(id).update({ status: ok ? 'accepted' : 'rejected', decidedAt: Date.now() });
+    toast(ok ? 'تم القبول. ظهر لك جوال المشتري' : 'تم الرفض', 3500);
+  }catch(e){ console.error(e); toast('تعذّر تنفيذ الإجراء', 4000); }
+}
+$('dBody').addEventListener('change', e => { const f = e.target && e.target.dataset && e.target.dataset.dfilter; if(f){ dF[f] = e.target.value; dRender(); } });
+$('dTabs').addEventListener('click', e => { const b = e.target.closest('[data-dtab]'); if(b){ dTab = b.dataset.dtab; dRender(); } });
+$('dBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dact]'); if(!b) return; const a = b.dataset.dact, id = b.dataset.id;
+  if(a === 'switch'){ try{ localStorage.removeItem(D_ROLE_KEY); }catch{} $('directOverlay').classList.remove('show'); openDirectChoice(); }
+  else if(a === 'prop-new') dOpenPropForm(null); else if(a === 'prop-edit') dOpenPropForm(id); else if(a === 'buyer-edit') dOpenBuyerForm();
+  else if(a === 'prop-toggle'){ const p = (dData.myProps || []).find(x => x.id === id); if(p) try{ await db.collection('dProps').doc(id).update({ active: p.active === false, updatedAt: Date.now() }); }catch(err){ console.error(err); toast('تعذّر التحديث', 4000); } }
+  else if(a === 'prop-del'){ if(confirm('حذف هذا العقار نهائياً؟')) try{ await db.collection('dProps').doc(id).delete(); toast('تم الحذف'); }catch(err){ console.error(err); toast('تعذّر الحذف', 4000); } }
+  else if(a === 'request') dRequest(id); else if(a === 'accept') dDecide(id, true); else if(a === 'reject') dDecide(id, false);
+  else if(a === 'withdraw'){ if(confirm('سحب هذا الطلب؟')) try{ await db.collection('dLinks').doc(id).delete(); toast('تم السحب'); }catch(err){ console.error(err); toast('تعذّر السحب', 4000); } }
+});
+$('dfBody').addEventListener('click', e => { const id = e.target.id; if(id === 'dfCancel') $('dFormOverlay').classList.remove('show'); else if(id === 'dfSaveProp') dSaveProp(); else if(id === 'dfSaveBuyer') dSaveBuyer(); });
+// ----- الإدارة -----
+function dmSub(k, col){ if(dmSubs[k]) return; try{ dmSubs[k] = db.collection(col).onSnapshot(sn => { dmData[k] = sn.docs.map(d => ({ ...d.data(), id: d.id })); dmRender(); }, e => { console.warn('dm', k, e); dmData[k] = []; dmSubs[k] = null; dmData[k + 'Err'] = String((e && e.code) || e); dmRender(); }); }catch(e){ dmSubs[k] = null; } }
+function openDirectAdmin(){ if(!isOwner){ toast('هذه الصفحة للإدارة فقط'); return; } ensurePledgesSub(); [['props', 'dProps'], ['buyers', 'dBuyers'], ['owners', 'dOwners'], ['links', 'dLinks']].forEach(([k, c]) => dmSub(k, c)); dmRender(); $('dAdminOverlay').classList.add('show'); }
+const dmOwner = id => (dmData.owners || []).find(o => o.id === id) || {}, dmBuyer = id => (dmData.buyers || []).find(o => o.id === id) || {};
+function dmMatches(p){
+  const pn = dBudget(p.price);
+  return (dmData.buyers || []).filter(b => b.status === 'approved' && (b.kind === 'أي نوع' || b.kind === p.kind) && (!b.city || b.city === 'أي مدينة' || b.city === p.city) && (() => { const bn = dBudget(b.budget); return !(pn && bn) || bn >= pn * 0.9; })());
+}
+function dmRender(){
+  if(!$('dAdminOverlay').classList.contains('show')) return;
+  const pendP = (dmData.props || []).filter(x => x.status === 'pending').length, pendB = (dmData.buyers || []).filter(x => x.status === 'pending').length;
+  const T = [['props', 'العقارات' + (pendP ? ' <span class="tb">' + pendP + '</span>' : '')], ['buyers', 'المشترون' + (pendB ? ' <span class="tb">' + pendB + '</span>' : '')], ['links', 'الطلبات'], ['match', 'المطابقة']];
+  $('dmTabs').innerHTML = T.map(([k, t]) => '<button type="button" data-dmtab="' + k + '" class="' + (dmTab === k ? 'on' : '') + '">' + t + '</button>').join('');
+  const err = ['props', 'buyers', 'owners', 'links'].map(k => dmData[k + 'Err']).filter(Boolean)[0], act = (col, id, ok, bad) => '<div class="pg-actions pg-row2" style="margin-top:8px"><button type="button" class="main" data-dm="approve" data-col="' + col + '" data-id="' + esc(id) + '">✅ ' + ok + '</button><button type="button" data-dm="reject" data-col="' + col + '" data-id="' + esc(id) + '">✖ ' + bad + '</button><button type="button" data-dm="delete" data-col="' + col + '" data-id="' + esc(id) + '">🗑 حذف</button></div>';
+  let h = err ? '<div class="nt-card">تعذّر التحميل (' + esc(err) + ')</div>' : '';
+  if(dmTab === 'props'){
+    const L = (dmData.props || []).slice().sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1) || (b.updatedAt || 0) - (a.updatedAt || 0));
+    h += L.length ? L.map(p => { const o = dmOwner(p.ownerId); return '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + dTitleOf(p) + '</b><span class="fl-prod">' + dMetaOf(p) + '</span></div>' + dChip(p.status, p.status === 'approved' && p.active === false) + '</div>' + (p.note ? '<div class="fl-note">' + esc(p.note) + '</div>' : '') + '<div class="fl-note"><small>المالك: ' + esc(o.name || '—') + ' · ' + esc(o.phone || '') + '</small></div>' + act('dProps', p.id, 'اعتماد', 'رفض') + '</div>'; }).join('') : '<div class="hub-intro">لا توجد عقارات بعد.</div>';
+  }else if(dmTab === 'buyers'){
+    const L = (dmData.buyers || []).slice().sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1) || (b.updatedAt || 0) - (a.updatedAt || 0));
+    h += L.length ? L.map(b => '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + esc(b.name || '') + ' · ' + esc(b.phone || '') + '</b><span class="fl-prod">' + esc(b.kind || '') + ' · ' + esc(b.city || '') + (b.budget ? ' · ' + esc(b.budget) : '') + ' · ' + esc(b.tenure || '') + '</span></div>' + dChip(b.status) + '</div>' + (b.note ? '<div class="fl-note">' + esc(b.note) + '</div>' : '') + '<div class="fl-note"><small>' + plTag(b.id, 'buyer') + '</small></div>' + act('dBuyers', b.id, 'اعتماد', 'رفض') + '</div>').join('') : '<div class="hub-intro">لا يوجد مشترون بعد.</div>';
+  }else if(dmTab === 'links'){
+    const L = (dmData.links || []).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    h += L.length ? L.map(l => '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + esc(l.propSummary || '') + '</b><span class="fl-prod">' + esc(dmBuyer(l.buyerId).name || 'مشترٍ') + ' ← ' + esc(dmOwner(l.ownerId).name || 'مالك') + ' · ' + rqDate(l.createdAt) + '</span></div>' + dLChip(l.status) + '</div>' + (l.status === 'accepted' ? '<div class="fl-note"><small>قُبل ' + rqDate(l.decidedAt) + '. تبادلا بيانات التواصل. المشتري: ' + esc(dmBuyer(l.buyerId).phone || '') + ' · المالك: ' + esc(dmOwner(l.ownerId).phone || '') + '</small></div>' : '') + '</div>').join('') : '<div class="hub-intro">لا توجد طلبات تواصل بعد.</div>';
+  }else{
+    const P = (dmData.props || []).filter(p => p.status === 'approved' && p.active !== false);
+    h += '<div class="hub-intro" style="margin-bottom:10px">مشترون معتمدون يناسبون كل عقار معتمد (النوع والمدينة، والميزانية إن وُجدت بفارق 10%).</div>' + (P.length ? P.map(p => { const M = dmMatches(p); return '<div class="fl-card"><div class="fl-top"><div><b class="fl-bank">' + dTitleOf(p) + '</b><span class="fl-prod">' + dMetaOf(p) + ' · ' + M.length + ' مشترٍ مناسب</span></div></div>' + M.map(b => '<div class="fl-note">' + esc(b.name) + ' · ' + esc(b.phone) + ' <a href="' + esc(pgWaTo(b.phone, 'مرحباً ' + b.name + '، يتوفر عقار مباشر يناسب طلبك (' + (p.kind || '') + ' في ' + (p.city || '') + ') عبر قناة «مباشر» في تطبيق وسطاء المملكة. ادخل واطلب التواصل.')) + '" class="lnk" target="_blank" rel="noopener noreferrer">واتساب</a></div>').join('') + '</div>'; }).join('') : '<div class="hub-intro">لا توجد عقارات معتمدة بعد.</div>');
+  }
+  $('dmBody').innerHTML = h;
+}
+$('dmClose').addEventListener('click', () => $('dAdminOverlay').classList.remove('show'));
+$('dmTabs').addEventListener('click', e => { const b = e.target.closest('[data-dmtab]'); if(b){ dmTab = b.dataset.dmtab; dmRender(); } });
+$('dmBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dm]'); if(!b) return; const a = b.dataset.dm, col = b.dataset.col, id = b.dataset.id;
+  try{
+    if(a === 'delete'){ if(!confirm('حذف هذا السجل نهائياً؟')) return; await db.collection(col).doc(id).delete(); toast('تم الحذف'); }
+    else await db.collection(col).doc(id).update({ status: a === 'approve' ? 'approved' : 'rejected', updatedAt: Date.now() });
+  }catch(err){ console.error(err); toast('تعذّر تنفيذ الإجراء', 4000); }
 });
 $('impPreviewBtn').addEventListener('click', impPreview);
 $('impPublishBtn').addEventListener('click', impPublish);
@@ -4170,7 +4578,7 @@ async function prepareMontage(it){
       x.restore();
       vText(x, 'واتساب · اتصال', 360, 740 + ph / 2 + 60, 34, '400', '#cde3df', 'center');
     });
-    withAlpha(x, (t - 1.2) / 0.6, () => { vText(x, 'تطبيق وسطاء المملكة', 360, 1040, 46, '700', '#e6c07b', 'center'); vTextLtr(x, 'otbi531-stack.github.io/Wasata-', 360, 1100, 28, '400', '#6f9a96', 'center'); });
+    withAlpha(x, (t - 1.2) / 0.6, () => { vText(x, 'تطبيق وسطاء المملكة', 360, 1040, 46, '700', '#e6c07b', 'center'); vTextLtr(x, 'wastaksa.com', 360, 1100, 28, '400', '#6f9a96', 'center'); });
   };
 
   const scenes = [{ dur: 2.4, draw: intro }];
@@ -5035,7 +5443,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1793332060';
+const APP_VERSION = '1793825323';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
