@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796194930">
+<meta name="app-version" content="1796274497">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -1655,7 +1655,7 @@ function priceNum(s){
 }
 let db, uid = null, isOwner = false, listings = [], joinRequests = [], joinUnsub = null, lib = null, view = 'home', formImages = [], editingId = null, saving = false, joinSaving = false;
 let listingsLoaded = false, reportsData = [], reportsUnsub = null, savedSearch = null, showArchive = false, deferredInstall = null, reportingId = null;
-const ARCHIVE_DAYS = 30; // الإعلان الأقدم من هذه المدة (بلا تجديد) ينتقل إلى الأرشيف
+const ARCHIVE_DAYS = 183; // ستة أشهر: بعدها يختفي الإعلان عن الجميع ويبقى لصاحبه والإدارة (تجديد أو حذف)
 const effDate = it => it.renewedAt || it.createdAt || 0;
 const isSold = it => !!it.sold;
 const isExpired = it => { const d = effDate(it); return !it.pinned && !it.sold && d > 0 && (Date.now() - d) > ARCHIVE_DAYS * 864e5; };
@@ -1908,7 +1908,7 @@ function render(){
   else{
     $('fltArchive').classList.toggle('active', showArchive);
     $('fltSave').textContent = savedSearch ? '🔕 إلغاء البحث المحفوظ' : '🔔 حفظ هذا البحث';
-    rows = listings.filter(l => (lib === 'all' || (lib === 'طلب') === (l.type === 'طلب')) && (showArchive ? !isActive(l) : isActive(l)));
+    rows = listings.filter(l => (lib === 'all' || (lib === 'طلب') === (l.type === 'طلب')) && (showArchive ? (!isActive(l) && (!isExpired(l) || isOwner || (uid && l.ownerId === uid))) : isActive(l)));
     const q = $('fltSearch').value.trim().toLowerCase(), fc = $('fltCity').value, ft = $('fltType').value;
     if(fc) rows = rows.filter(l => l.city === fc);
     if(ft) rows = rows.filter(l => l.propertyType === ft);
@@ -5443,7 +5443,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796194930';
+const APP_VERSION = '1796274497';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
