@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796274497">
+<meta name="app-version" content="1796446934">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -1110,7 +1110,7 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
     <button type="button" class="map-all-btn" id="welcomeSeekerBtn">🔎 باحث عن عقار</button>
     <button type="button" class="map-all-btn" id="welcomeLoginBtn">🏢 تسجيل وسيط عقاري</button>
     <button type="button" class="map-all-btn" id="welcomeDevBtn">🏗️ تسجيل مطور عقاري</button>
-    <button type="button" class="map-all-btn" id="welcomeDirectBtn">🤝 مباشر (بلا وسيط)</button>
+    <button type="button" class="map-all-btn" id="welcomeDirectBtn">🤝 مباشر</button>
     <div class="footer-row"><a class="link-btn" id="welcomeSupport" href="#" target="_blank" rel="noopener noreferrer">🛠️ الدعم الفني</a><button type="button" class="link-btn" id="welcomeOwnerBtn">الإدارة</button></div>
     <div class="ver" id="appVer2" title="اضغط للتحقق من آخر إصدار"></div>
   </div>
@@ -1333,10 +1333,10 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
   </div>
 </div>
 
-<!-- قناة «مباشر (بلا وسيط)»: مالك ومشترٍ -->
+<!-- قناة «مباشر»: مالك ومشترٍ -->
 <div class="overlay" id="directChoiceOverlay" style="z-index:1002">
   <div class="modal">
-    <h2>🤝 مباشر (بلا وسيط)</h2>
+    <h2>🤝 مباشر</h2>
     <div class="picker-hint">تواصل مباشر بين المالك والمشتري. تعتمد الإدارة كل مالك ومشترٍ قبل ظهورهما، ولا يرى أحدهما جوال الآخر إلا بقبول طلب التواصل.</div>
     <div class="dc-grid"><button type="button" class="map-all-btn" id="dcOwner">🔑 مالك</button><button type="button" class="map-all-btn" id="dcBuyer">🛒 مشتري</button></div>
     <div class="modal-actions"><button class="btn-cancel" id="dcCancel" type="button">رجوع</button></div>
@@ -4223,7 +4223,7 @@ document.addEventListener('click', e => {
   paint(); document.body.appendChild(bar);
 })();
 
-// ===== قناة «مباشر (بلا وسيط)»: مالك ومشترٍ، بتعهدين منفصلين ومدخلين منفصلين، ولا تتداخل مع الوسطاء والمطورين والبنوك والباحثين =====
+// ===== قناة «مباشر»: مالك ومشترٍ، بتعهدين منفصلين ومدخلين منفصلين، ولا تتداخل مع الوسطاء والمطورين والبنوك والباحثين =====
 // المالك: بلا تعهد ولا عمولة. المشتري: تعهد 1%. تعتمد الإدارة كل منهما، ولا يرى أحدهما جوال الآخر إلا بقبول المالك طلب التواصل.
 const D_ROLE_KEY = 'wasata_direct_role_v1', D_KINDS = ['أرض سكنية', 'أرض تجارية', 'أرض زراعية', 'فيلا', 'شقة', 'عمارة', 'محل أو معرض', 'استراحة أو مزرعة', 'أخرى'], D_TENURE = ['تمليك', 'إيجار', 'استثمار', 'أخرى'];
 let dRole = '', dTab = '', dSubs = {}, dData = {}, dErr = {}, dContacts = {}, dEditId = null, dF = { kind: '', city: '' }, dmTab = 'props', dmSubs = {}, dmData = {};
@@ -5443,7 +5443,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796274497';
+const APP_VERSION = '1796446934';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
