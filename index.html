@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796644846">
+<meta name="app-version" content="1796645528">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -3717,7 +3717,7 @@ function pgLegal(kind){
 // ===== الشكاوى: تقديم وقيد برقم وتاريخ ومتابعة =====
 const CMP_DAYS = 5, CMP_EMAIL = 'otbi531@gmail.com';
 const CMP_TYPES = ['إعلان مخالف أو مضلل', 'سلوك وسيط أو معلن', 'مشكلة تقنية في المنصة', 'حقوق ملكية فكرية', 'خصوصية بياناتي', 'أخرى'];
-const CMP_STEPS = ['تقدّم الشكوى من النموذج أدناه، ويُقيَّد لها رقم وتاريخ تلقائياً ويظهران لك فور الإرسال.', 'تستلم الإدارة الشكوى وتتحقق من بياناتها، وقد تتواصل معك على الجوال أو البريد لطلب إيضاح.', 'تُعالج الشكوى باتخاذ الإجراء المناسب: حذف أو تعديل المحتوى، أو إنذار أو إيقاف الحساب المخالف، أو توجيهك للجهة المختصة.', 'تُغلق الشكوى بحالة «تمت المعالجة» وتُبلَّغ بالنتيجة. وتظهر حالة شكواك في «شكاواي» أسفل الصفحة.'];
+const CMP_STEPS = ['تقدّم الشكوى من النموذج أدناه، ويُقيَّد لها رقم وتاريخ تلقائياً ويظهران لك فور الإرسال.', 'تستلم الإدارة الشكوى وتتحقق من بياناتها، وقد تتواصل معك على الجوال أو البريد لطلب إيضاح.', 'تُعالج الشكوى باتخاذ الإجراء المناسب: حذف أو تعديل المحتوى، أو إنذار أو إيقاف الحساب المخالف، أو توجيهك للجهة المختصة.', 'تُغلق الشكوى بحالة «تمت المعالجة» وتُبلَّغ بالنتيجة. وتظهر حالة شكواك في قسم «الشكوى» أسفل الصفحة.'];
 let cmpMine = [], cmpAll = [], cmpReceipt = null, cmpBusy = false, cmpLoaded = false;
 const cmpFmt = ms => { const d = new Date(ms), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); };
 const cmpCard = c => '<div class="nt-card" style="text-align:right"><b>رقم القيد: ' + esc(c.no) + '</b><br><small>تاريخ القيد: ' + esc(cmpFmt(c.createdAt)) + ' · النوع: ' + esc(c.type) + '</small><br><small>الحالة: <b>' + esc(c.status || 'جديدة') + '</b>' + (c.handledAt ? ' · تاريخ المعالجة: ' + esc(cmpFmt(c.handledAt)) : '') + '</small>'
@@ -3737,7 +3737,7 @@ function pgComplaints(){
     + '<div class="field"><label>تفاصيل الشكوى (رقم الإعلان أو الرابط إن وُجد)</label><textarea id="cmpDetails" maxlength="2000"></textarea></div>'
     + '<div class="pg-actions"><button type="button" class="main" data-cmp-send="1">إرسال الشكوى</button></div>'
     + '<div class="picker-hint">بإرسال الشكوى توافق على معالجة بياناتك وفق <a class="lnk" data-legal="privacy">سياسة الخصوصية</a>. وللتواصل المباشر: ' + esc(CMP_EMAIL) + '</div>'
-    + '<div class="hub-h">' + (isOwner ? 'كل الشكاوى' : 'شكاواي') + '</div>'
+    + '<div class="hub-h">' + (isOwner ? 'كل الشكاوى' : 'الشكوى') + '</div>'
     + (list.length ? list.map(cmpCard).join('') : '<div class="hub-intro">' + (cmpLoaded ? 'لا توجد شكاوى مسجلة.' : 'جارٍ التحميل...') + '</div>') };
 }
 async function cmpLoad(){
@@ -5521,7 +5521,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796644846';
+const APP_VERSION = '1796645528';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
