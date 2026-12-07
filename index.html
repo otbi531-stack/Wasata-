@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796645528">
+<meta name="app-version" content="1796649163">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -3752,7 +3752,7 @@ async function cmpLoad(){
 }
 function openComplaints(){
   if($('pgOverlay').classList.contains('show') && pgStack.length){ pgStack.push({ v: 'complaints' }); pgRender(false); }
-  else { pgStack = []; $('pgOverlay').style.zIndex = '56'; pgOpen('complaints'); }
+  else { pgStack = []; $('pgOverlay').style.zIndex = pgTopZ(); pgOpen('complaints'); }
   cmpLoad();
 }
 async function cmpSend(){
@@ -3782,9 +3782,10 @@ document.addEventListener('click', async e => {
   const dn = e.target.closest('[data-cmp-done]');
   if(dn && isOwner){ e.preventDefault(); try{ await db.collection('complaints').doc(dn.dataset.cmpDone).update({ status: 'تمت المعالجة', handledAt: Date.now() }); toast('تم تحديث الحالة'); cmpLoad(); }catch(err){ console.error(err); toast('تعذر التحديث'); } }
 });
+const pgTopZ = () => ['welcomeOverlay', 'joinOverlay'].some(id => $(id) && $(id).classList.contains('show')) ? '1000' : '56';   // فوق الشاشة الأولى وشاشة التسجيل
 function openLegal(kind){
   if($('pgOverlay').classList.contains('show') && pgStack.length){ pgStack.push({ v: 'legal', id: kind }); pgRender(false); return; }   // من داخل صفحة (مثل «من نحن») يعود الرجوع إليها
-  pgStack = []; $('pgOverlay').style.zIndex = '56'; pgOpen('legal', kind);
+  pgStack = []; $('pgOverlay').style.zIndex = pgTopZ(); pgOpen('legal', kind);
 }
 
 // ----- الحسابات -----
@@ -5521,7 +5522,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796645528';
+const APP_VERSION = '1796649163';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
