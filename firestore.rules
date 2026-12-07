@@ -1,0 +1,481 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'DRJcCRTXm9Y2HnVwIm5QkQV9vBw2';
+    }
+    function isMember() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/members/$(request.auth.uid))
+        && get(/databases/$(db)/documents/members/$(request.auth.uid)).data.status == 'accepted';
+    }
+
+    function isRegistered() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+    function hasRole(r) {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/roles/$(request.auth.uid))
+        && get(/databases/$(db)/documents/roles/$(request.auth.uid)).data.role == r
+        && get(/databases/$(db)/documents/roles/$(request.auth.uid)).data.status == 'active';
+    }
+    function roleOrg() {
+      return get(/databases/$(db)/documents/roles/$(request.auth.uid)).data.org;
+    }
+    function counterM() { return /databases/$(db)/documents/counters/M; }
+    // رقم متسلسل مشترك مع أرقام الأعضاء: يجب أن يُكتب العدّاد في نفس العملية ويصبح مساوياً لرقم الطلب
+    function numberReserved(no) {
+      return no is int
+        && getAfter(counterM()).data.n == no
+        && ((exists(counterM()) && get(counterM()).data.n != no)
+            || (!exists(counterM()) && no == 1001));
+    }
+    function isDevOf(devId) { return hasRole('developer') && roleOrg() == devId; }
+    function isBankOf(bank) { return hasRole('bank') && roleOrg() == bank; }
+    // مشترٍ مباشر: سجّل تعهد المشتري (1%) واعتمدته الإدارة
+    function isDirectBuyer() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/pledges/$(request.auth.uid + '_buyer'))
+        && exists(/databases/$(db)/documents/dBuyers/$(request.auth.uid))
+        && get(/databases/$(db)/documents/dBuyers/$(request.auth.uid)).data.status == 'approved';
+    }
+
+    match /members/{memberId} {
+      allow read: if request.auth != null && (request.auth.uid == memberId || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /listings/{id} {
+      allow read: if true;
+      allow create: if (isAdmin() || isMember())
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if request.auth != null && (
+        isAdmin()
+        || (resource.data.ownerId == request.auth.uid && isMember())
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+            && request.resource.data.views == resource.data.get('views', 0) + 1));
+      allow delete: if request.auth != null
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /counters/{id} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+      // حجز رقم لطلب تمويل: زيادة العدّاد المشترك (M) بواحد فقط (أو القفز إلى 1001 أول مرة)
+      allow create: if id == 'M' && request.auth != null
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == 1001;
+      allow update: if id == 'M' && request.auth != null
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is int
+        && ((resource.data.n < 1001 && request.resource.data.n == 1001)
+            || (resource.data.n >= 1001 && request.resource.data.n == resource.data.n + 1));
+    }
+
+    match /joinRequests/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'license', 'oathAgreed', 'ownerId', 'status', 'createdAt']);
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow update: if request.auth != null && (
+        isAdmin()
+        || (resource.data.ownerId == request.auth.uid
+            && resource.data.status == 'accepted'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nA', 'nB', 'nC'])
+            && request.resource.data.get('nA', 0) >= resource.data.get('nA', 0)
+            && request.resource.data.get('nA', 0) <= resource.data.get('nA', 0) + 1
+            && request.resource.data.get('nB', 0) >= resource.data.get('nB', 0)
+            && request.resource.data.get('nB', 0) <= resource.data.get('nB', 0) + 1
+            && request.resource.data.get('nC', 0) >= resource.data.get('nC', 0)
+            && request.resource.data.get('nC', 0) <= resource.data.get('nC', 0) + 1));
+      allow delete: if isAdmin();
+    }
+
+    match /reports/{id} {
+      allow create, update: if request.auth != null
+        && request.resource.data.reporterId == request.auth.uid
+        && id == request.resource.data.listingId + '_' + request.auth.uid;
+      allow read, delete: if isAdmin();
+    }
+
+    // الشكاوى: يقيّدها أي مستخدم بحسابه برقم قيد هو معرّف المستند، ولا يقرؤها إلا صاحبها والإدارة
+    match /complaints/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['no','ownerId','name','phone','email','type','details','status','createdAt','createdDate','dueDays'])
+        && request.resource.data.no == id
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'جديدة'
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 9 && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.type is string && request.resource.data.type.size() <= 60
+        && request.resource.data.details is string && request.resource.data.details.size() >= 10 && request.resource.data.details.size() <= 2000
+        && request.resource.data.createdAt is int
+        && request.resource.data.createdAt > request.time.toMillis() - 86400000
+        && request.resource.data.createdAt < request.time.toMillis() + 86400000;
+      allow read: if request.auth != null && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /listingNotes/{id} {
+      allow read: if request.auth != null
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create, update: if request.auth != null
+        && request.resource.data.ownerId == get(/databases/$(db)/documents/listings/$(id)).data.ownerId
+        && (request.auth.uid == request.resource.data.ownerId || isAdmin());
+      allow delete: if request.auth != null
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /config/{docId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    match /financeOffers/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.bank is string
+        && request.resource.data.bank.size() >= 2
+        && request.resource.data.bank.size() <= 40
+        && request.resource.data.rate is number
+        && request.resource.data.rate > 0
+        && request.resource.data.rate <= 30;
+      allow create: if isBankOf(request.resource.data.bank)
+        && request.resource.data.rate is number
+        && request.resource.data.rate > 0
+        && request.resource.data.rate <= 30;
+      allow update: if isBankOf(resource.data.bank)
+        && request.resource.data.bank == resource.data.bank
+        && request.resource.data.rate is number
+        && request.resource.data.rate > 0
+        && request.resource.data.rate <= 30;
+      allow delete: if isAdmin() || isBankOf(resource.data.bank);
+    }
+
+    match /developers/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80;
+      allow update: if isDevOf(id)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'about', 'cities', 'phone', 'logo', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80;
+      allow delete: if isAdmin();
+    }
+
+    match /projects/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.devId is string
+        && request.resource.data.get('images', []).size() <= 6;
+      allow create: if isDevOf(request.resource.data.devId)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.get('images', []).size() <= 6;
+      allow update: if isDevOf(resource.data.devId)
+        && request.resource.data.devId == resource.data.devId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.get('images', []).size() <= 6;
+      allow delete: if isAdmin() || isDevOf(resource.data.devId);
+    }
+
+    match /advisors/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.bank is string
+        && request.resource.data.bank.size() >= 2
+        && request.resource.data.bank.size() <= 40
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20;
+      allow create: if isBankOf(request.resource.data.bank)
+        && request.resource.data.get('verified', false) == false
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20;
+      allow update: if isBankOf(resource.data.bank)
+        && request.resource.data.bank == resource.data.bank
+        && request.resource.data.get('verified', false) == resource.data.get('verified', false)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20;
+      allow delete: if isAdmin() || isBankOf(resource.data.bank);
+    }
+
+    match /financeRequests/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.consent == true
+        && request.resource.data.keys().hasOnly(['ownerId', 'status', 'consent', 'consentAt', 'consentText', 'name', 'phone', 'kind', 'subject', 'subjectId', 'price', 'down', 'years', 'banks', 'anyBank', 'time', 'note', 'no', 'createdAt', 'updatedAt'])
+        && (!('no' in request.resource.data) || numberReserved(request.resource.data.no))
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.kind in ['project', 'listing', 'custom']
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 120
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.down is number
+        && request.resource.data.down >= 0
+        && request.resource.data.years is number
+        && request.resource.data.years >= 1
+        && request.resource.data.years <= 40
+        && request.resource.data.banks is list
+        && request.resource.data.banks.size() <= 3
+        && request.resource.data.consentText is string
+        && request.resource.data.consentText.size() <= 300
+        && request.resource.data.get('note', '').size() <= 200
+        && request.resource.data.get('time', '').size() <= 20;
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+    }
+
+    match /projectLeads/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.consent == true
+        && request.resource.data.keys().hasOnly(['ownerId', 'status', 'consent', 'consentAt', 'consentText', 'name', 'phone', 'devId', 'projectId', 'projectName', 'time', 'note', 'no', 'createdAt', 'updatedAt'])
+        && (!('no' in request.resource.data) || numberReserved(request.resource.data.no))
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.devId is string
+        && request.resource.data.projectId is string
+        && exists(/databases/$(db)/documents/projects/$(request.resource.data.projectId))
+        && get(/databases/$(db)/documents/projects/$(request.resource.data.projectId)).data.devId == request.resource.data.devId
+        && request.resource.data.projectName is string
+        && request.resource.data.projectName.size() <= 120
+        && request.resource.data.consentText is string
+        && request.resource.data.consentText.size() <= 300
+        && request.resource.data.get('note', '').size() <= 200
+        && request.resource.data.get('time', '').size() <= 20;
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid || isDevOf(resource.data.devId));
+      allow update: if isAdmin()
+        || (isDevOf(resource.data.devId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.status in ['new', 'progress', 'contacted', 'closed']);
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+    }
+
+    match /pledges/{id} {
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create, update: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerId', 'kind', 'rate', 'text', 'at'])
+        && request.resource.data.kind in ['customer', 'developer', 'buyer']
+        && id == request.auth.uid + '_' + request.resource.data.kind
+        && ((request.resource.data.kind == 'customer' && request.resource.data.rate == 0.5)
+            || (request.resource.data.kind == 'developer' && request.resource.data.rate == 1)
+            || (request.resource.data.kind == 'buyer' && request.resource.data.rate == 1))
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.at is int;
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+    }
+
+    // ===== قناة «مباشر»: مالك ومشترٍ (منفصلة عن بقية التطبيق) =====
+    // عقارات الملاك: بيانات عامة بلا تواصل. يقرؤها المالك والإدارة والمشتري المعتمد المتعهد فقط.
+    match /dProps/{id} {
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid
+            || (isDirectBuyer() && resource.data.status == 'approved' && resource.data.active == true));
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.consent == true
+        && request.resource.data.keys().hasOnly(['ownerId', 'kind', 'city', 'neighborhood', 'area', 'price', 'note', 'active', 'status', 'consent', 'consentAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 30
+        && request.resource.data.city is string && request.resource.data.city.size() <= 40
+        && request.resource.data.get('neighborhood', '').size() <= 60
+        && request.resource.data.get('area', '').size() <= 20
+        && request.resource.data.get('price', '').size() <= 40
+        && request.resource.data.get('note', '').size() <= 300
+        && request.resource.data.active is bool;
+      allow update: if isAdmin()
+        || (request.auth != null && resource.data.ownerId == request.auth.uid
+            && request.resource.data.ownerId == resource.data.ownerId
+            && request.resource.data.keys().hasOnly(['ownerId', 'kind', 'city', 'neighborhood', 'area', 'price', 'note', 'active', 'status', 'consent', 'consentAt', 'createdAt', 'updatedAt'])
+            && request.resource.data.get('neighborhood', '').size() <= 60
+            && request.resource.data.get('area', '').size() <= 20
+            && request.resource.data.get('price', '').size() <= 40
+            && request.resource.data.get('note', '').size() <= 300
+            && ((request.resource.data.status == 'pending' && request.resource.data.consent == true)
+                || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active', 'updatedAt'])
+                    && request.resource.data.status == resource.data.status)));
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.ownerId == request.auth.uid);
+    }
+    // بيانات تواصل المالك: له وللإدارة فقط (وتنتقل للمشتري عبر dLinkContacts بعد القبول)
+    match /dOwners/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'consent', 'consentAt', 'updatedAt'])
+        && request.resource.data.consent == true
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 8 && request.resource.data.phone.size() <= 20;
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+    // طلب المشتري: له وللإدارة فقط. لا يبدأ إلا بعد تسجيل تعهد المشتري.
+    match /dBuyers/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && exists(/databases/$(db)/documents/pledges/$(request.auth.uid + '_buyer'))
+        && request.resource.data.status == 'pending'
+        && request.resource.data.consent == true
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['buyerId', 'name', 'phone', 'kind', 'city', 'budget', 'area', 'tenure', 'note', 'status', 'consent', 'consentAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 8 && request.resource.data.phone.size() <= 20
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 30
+        && request.resource.data.city is string && request.resource.data.city.size() <= 40
+        && request.resource.data.get('budget', '').size() <= 40
+        && request.resource.data.get('area', '').size() <= 20
+        && request.resource.data.tenure is string && request.resource.data.tenure.size() <= 20
+        && request.resource.data.get('note', '').size() <= 300;
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.status == 'pending'
+            && request.resource.data.consent == true
+            && request.resource.data.buyerId == request.auth.uid
+            && request.resource.data.keys().hasOnly(['buyerId', 'name', 'phone', 'kind', 'city', 'budget', 'area', 'tenure', 'note', 'status', 'consent', 'consentAt', 'createdAt', 'updatedAt'])
+            && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+            && request.resource.data.phone is string && request.resource.data.phone.size() >= 8 && request.resource.data.phone.size() <= 20
+            && request.resource.data.get('budget', '').size() <= 40
+            && request.resource.data.get('note', '').size() <= 300);
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+    // طلب التواصل: يبدأه المشتري المعتمد، ويقرره المالك (قبول أو رفض)
+    match /dLinks/{id} {
+      allow create: if isDirectBuyer()
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['propId', 'ownerId', 'buyerId', 'status', 'propSummary', 'buyerSummary', 'createdAt'])
+        && id == request.auth.uid + '_' + request.resource.data.propId
+        && exists(/databases/$(db)/documents/dProps/$(request.resource.data.propId))
+        && get(/databases/$(db)/documents/dProps/$(request.resource.data.propId)).data.ownerId == request.resource.data.ownerId
+        && get(/databases/$(db)/documents/dProps/$(request.resource.data.propId)).data.status == 'approved'
+        && get(/databases/$(db)/documents/dProps/$(request.resource.data.propId)).data.active == true
+        && request.resource.data.propSummary is string && request.resource.data.propSummary.size() <= 160
+        && request.resource.data.buyerSummary is string && request.resource.data.buyerSummary.size() <= 200;
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.buyerId == request.auth.uid || resource.data.ownerId == request.auth.uid);
+      allow update: if isAdmin()
+        || (request.auth != null && resource.data.ownerId == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedAt'])
+            && request.resource.data.status in ['accepted', 'rejected']);
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.buyerId == request.auth.uid);
+    }
+    // جوال كل طرف: يكتبه صاحبه، ولا يقرؤه الطرف الآخر إلا بعد أن يقبل المالك الطلب
+    match /dLinkContacts/{id} {
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['linkId', 'uid', 'name', 'phone', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.linkId + '__' + request.auth.uid
+        && exists(/databases/$(db)/documents/dLinks/$(request.resource.data.linkId))
+        && (get(/databases/$(db)/documents/dLinks/$(request.resource.data.linkId)).data.buyerId == request.auth.uid
+            || get(/databases/$(db)/documents/dLinks/$(request.resource.data.linkId)).data.ownerId == request.auth.uid)
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20;
+      allow read: if request.auth != null
+        && (isAdmin() || resource.data.uid == request.auth.uid
+            || (get(/databases/$(db)/documents/dLinks/$(resource.data.linkId)).data.status == 'accepted'
+                && (get(/databases/$(db)/documents/dLinks/$(resource.data.linkId)).data.buyerId == request.auth.uid
+                    || get(/databases/$(db)/documents/dLinks/$(resource.data.linkId)).data.ownerId == request.auth.uid)));
+      allow delete: if request.auth != null && (isAdmin() || resource.data.uid == request.auth.uid);
+    }
+
+    match /profiles/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'termsVer', 'termsAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60;
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+
+    match /roles/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /roleRequests/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if isRegistered() && request.auth.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['role', 'org', 'phone', 'note', 'name', 'email', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.role in ['developer', 'bank']
+        && request.resource.data.org is string
+        && request.resource.data.org.size() >= 2
+        && request.resource.data.org.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.get('note', '').size() <= 200;
+      allow update: if isAdmin()
+        || (isRegistered() && request.auth.uid == uid
+            && resource.data.status in ['pending', 'rejected']
+            && request.resource.data.status == 'pending'
+            && request.resource.data.keys().hasOnly(['role', 'org', 'phone', 'note', 'name', 'email', 'status', 'createdAt', 'updatedAt'])
+            && request.resource.data.role in ['developer', 'bank']
+            && request.resource.data.org is string
+            && request.resource.data.org.size() >= 2
+            && request.resource.data.org.size() <= 80
+            && request.resource.data.phone is string
+            && request.resource.data.phone.size() >= 8
+            && request.resource.data.phone.size() <= 20
+            && request.resource.data.name is string
+            && request.resource.data.name.size() >= 2
+            && request.resource.data.name.size() <= 60
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.get('note', '').size() <= 200);
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+  }
+}
