@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796729125">
+<meta name="app-version" content="1796730258">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -914,6 +914,7 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
 @media (min-width:700px){
   #welcomeOverlay .container{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}
   #welcomeOverlay .container .footer-row,#welcomeOverlay .container .ver{grid-column:1 / -1}
+  #welcomeDirectBtn{grid-column:1 / -1;justify-self:center;width:calc(50% - 6px)}
 }
 :root{--wsk:"44e5a3c0f8ce"}
 </style>
@@ -958,7 +959,6 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
 <div class="more-panel bell-panel" id="bellPanel" style="display:none">
   <button type="button" class="more-row" data-legal="terms"><span>الشروط والأحكام</span></button>
   <button type="button" class="more-row" data-legal="privacy"><span>سياسة الخصوصية</span></button>
-  <button type="button" class="more-row" data-legal="ip"><span>الملكية الفكرية</span></button>
   <button type="button" class="more-row" data-cmp-open="1"><span>الشكاوى</span></button>
   <button type="button" class="more-row" id="bellNotifRow"><svg class="ic"><use href="#i-bell"/></svg><span>الإشعارات</span><span class="lib-count" id="bellCount" style="display:none">0</span></button>
   <button type="button" class="more-row" id="openAllMapBtn"><svg class="ic"><use href="#i-map"/></svg><span>الخريطة</span><span class="lib-count" id="mapCount">0</span></button>
@@ -1110,8 +1110,8 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
     <button type="button" class="map-all-btn" id="welcomeSeekerBtn">🔎 باحث عن عقار</button>
     <button type="button" class="map-all-btn" id="welcomeLoginBtn">🏢 تسجيل وسيط عقاري</button>
     <button type="button" class="map-all-btn" id="welcomeDirectBtn">🤝 مباشر</button>
-    <div class="footer-row"><a class="link-btn" id="welcomeSupport" href="#" target="_blank" rel="noopener noreferrer">🛠️ الدعم الفني</a><button type="button" class="link-btn" id="welcomeOwnerBtn">الإدارة</button></div>
-    <div class="footer-row" style="flex-wrap:wrap;margin-top:6px"><button type="button" class="link-btn" data-legal="terms">الشروط والأحكام</button><button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button><button type="button" class="link-btn" data-legal="ip">الملكية الفكرية</button><button type="button" class="link-btn" data-cmp-open="1">الشكاوى</button></div>
+    <div class="footer-row" style="flex-wrap:wrap;margin-top:14px"><button type="button" class="link-btn" data-legal="terms">الشروط والأحكام</button><button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button><button type="button" class="link-btn" data-cmp-open="1">الشكاوى</button></div>
+    <div class="footer-row" style="margin-top:8px"><a class="link-btn" id="welcomeSupport" href="#" target="_blank" rel="noopener noreferrer">🛠️ الدعم الفني</a><button type="button" class="link-btn" id="welcomeOwnerBtn">الإدارة</button></div>
     <div class="ver" id="appVer2" title="اضغط للتحقق من آخر إصدار"></div>
   </div>
 </div>
@@ -3677,8 +3677,7 @@ const LEGAL = {
     ['3. الإعلانات والوسطاء', ['المعلن ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍مسؤول عن صحة إعلانه وعن حصوله على التراخيص النظامية اللازمة لنشره، ومنها ما تشترطه الجهات المختصة للإعلان والوساطة العقارية.', 'لا تضمن المنصة صحة الإعلانات ولا توافر العقارات المعروضة.']],
     ['4. الحسابات والصلاحيات', ['أنت ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍مسؤول عن سرية كلمة مرورك وعن كل نشاط يتم عبر حسابك.', 'للإدارة حق إيقاف الحساب أو العضوية عند الإخلال بالشروط.']],
     ['5. حدود المسؤولية', ['إلى ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍الحد الذي يسمح به النظام، لا تتحمل المنصة أي خسارة ناتجة عن الاعتماد على الإعلانات أو عن أي اتفاق بين الأطراف.']],
-    ['6. الملكية الفكرية', ['تطبيق ‍​‌​‌​‌‌‌​‌​‌​​‌‌​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​‌​​​‌‌​​‌​​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​​‌‌​​​‌‍«وسطاء المملكة» واسمه وشعاره وتصميمه ونصوصه وشيفرته البرمجية ملك للمنصة، ومحمية بأنظمة الملكية الفكرية المعمول بها في المملكة العربية السعودية.', 'لا يجوز نسخ أي منها أو تعديلها أو إعادة نشرها أو استضافتها على موقع أو نطاق آخر أو إجراء هندسة عكسية لها أو استعمال اسم المنصة وشعارها، دون إذن كتابي من الإدارة. وتحتفظ الإدارة بحقها في اتخاذ الإجراءات النظامية ضد المخالف.', 'ويحتفظ كل مستخدم بحقوق المحتوى الذي ينشره، ويمنح المنصة ترخيصاً بعرضه داخلها.']],
-    ['7. التعديل والنظام المطبّق', ['يجوز تحديث هذه الشروط، واستمرار استخدامك بعد التحديث يعني قبولك لها.', 'تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص الجهات القضائية المختصة فيها بالنظر في أي نزاع.']]
+    ['6. التعديل والنظام المطبّق', ['يجوز تحديث هذه الشروط، واستمرار استخدامك بعد التحديث يعني قبولك لها.', 'تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص الجهات القضائية المختصة فيها بالنظر في أي نزاع.']]
   ] },
   privacy: { title: 'سياسة الخصوصية', secs: [
     ['1. البيانات التي نجمعها', ['بيانات الحساب: البريد الإلكتروني والاسم عند إنشاء حساب.', 'إقرار التعهد (للعميل): نوعه ونسبته ونصه ووقت موافقتك مع معرّف حسابك.', 'قناة «مباشر»: بيانات المالك والمشتري (الاسم والجوال والعقار أو الطلب) تُحفظ بموافقتهما، ولا يرى أحدهما جوال الآخر إلا بقبول طلب التواصل، وتعتمد الإدارة كل منهما قبل ظهوره وتحتفظ بسجل القبول.', 'بيانات الطلبات: الاسم ورقم الجوال وبيانات العقار والتمويل (السعر والدفعة والمدة) والوقت المفضل للتواصل والملاحظة ووقت موافقتك.', 'بيانات الوسطاء: الاسم والجوال ورقم الترخيص عند طلب العضوية.', 'بيانات تقنية: معرّف مجهول للجهاز، وتفضيلاتك (المفضلة وآخر بحث) تُحفظ في متصفحك.', 'لا نطلب راتبك ولا رقم هويتك.']],
@@ -3690,12 +3689,6 @@ const LEGAL = {
     ['7. التخزين المحلي', ['نستخدم التخزين المحلي في المتصفح لحفظ تفضيلاتك وحالة دخولك، ولا نستخدم ملفات تعريف ارتباط إعلانية.', 'قد تتضمن الإعلانات والمشاريع روابط فيديو من منصات خارجية (مثل يوتيوب). ولا يُحمَّل المشغّل إلا عند ضغطك على الفيديو، وتنطبق حينها سياسة تلك المنصة.']],
     ['8. الفئة العمرية', ['الخدمة موجهة لمن بلغ 18 عاماً فأكثر.']],
     ['9. التواصل والتحديث', ['لأي استفسار أو طلب بخصوص بياناتك تواصل مع الدعم. قد نحدّث هذه السياسة، وسنعرض تاريخ آخر تحديث.']]
-  ] },
-  ip: { title: 'سياسة حقوق الملكية الفكرية', secs: [
-    ['1. ملكية المنصة', ['اسم «وسطاء المملكة» وشعارها وتصميمها وواجهاتها ونصوصها وشيفرتها البرمجية وقواعد بياناتها ملك للمنصة، ومحمية بأنظمة حماية حقوق المؤلف والعلامات التجارية والملكية الفكرية المعمول بها في المملكة العربية السعودية.', 'لا يجوز نسخ أي جزء منها أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له أو استخدام الاسم والشعار، دون إذن كتابي مسبق من الإدارة.']],
-    ['2. محتوى المستخدمين', ['يحتفظ كل مستخدم بحقوق المحتوى الذي ينشره (نصوص وصور وفيديو وروابط)، ويمنح المنصة ترخيصاً محدوداً غير حصري بعرضه داخل المنصة وفي مشاركات الإعلان.', 'يقر المستخدم بأنه يملك حق نشر ما يرفعه، وأن المحتوى لا ينتهك حقوق أي طرف آخر، ومنها صور الإعلانات وشعارات الشركات والعلامات التجارية.']],
-    ['3. الإبلاغ عن انتهاك', ['إن رأيت محتوى ينتهك حقوقك، فقدّم شكوى من صفحة «الشكاوى» واختر نوعها «حقوق ملكية فكرية»، مع بيان الحق المنتهَك ورابط المحتوى وما يثبت ملكيتك.', 'تراجع الإدارة الشكوى خلال المدة المعلنة في صفحة الشكاوى، ولها حذف المحتوى المخالف أو إيقاف الحساب المخالف، وتحتفظ بحقها في اتخاذ الإجراءات النظامية.']],
-    ['4. العلامات والمواد الخارجية', ['أي علامات أو أسماء جهات أو مواد من أطراف أخرى تظهر في المنصة تعود لأصحابها، ولا يعني ظهورها ارتباطاً أو تزكية إلا إذا ذُكر ذلك صراحة.']]
   ] }
 };
 { const e = $('jPledge'); if(e) e.textContent = PLEDGE_MEMBER; }
@@ -4003,7 +3996,7 @@ function pgAbout(){
   const ver = ($('appVer') && $('appVer').textContent || '').trim();
   return { title: 'من نحن', html: '<div class="about-card"><h3>وسطاء المملكة</h3><small>' + esc(ver) + '</small></div>'
     + ABOUT.map(x => '<div class="hub-h">' + esc(x[0]) + '</div>' + x[1].map(t => '<p class="pg-about">' + esc(t) + '</p>').join('')).join('')
-    + '<div class="pg-actions"><a href="https://wa.me/' + SUPPORT_PHONE + '" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-chat"/></svg>تواصل مع الدعم</a><div class="pg-actions pg-row2" style="margin:0"><button type="button" data-legal="terms">الشروط والأحكام</button><button type="button" data-legal="privacy">سياسة الخصوصية</button></div><div class="pg-actions pg-row2" style="margin:6px 0 0"><button type="button" data-legal="ip">الملكية الفكرية</button><button type="button" data-cmp-open="1">الشكاوى</button></div></div>'
+    + '<div class="pg-actions"><a href="https://wa.me/' + SUPPORT_PHONE + '" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-chat"/></svg>تواصل مع الدعم</a><div class="pg-actions pg-row2" style="margin:0"><button type="button" data-legal="terms">الشروط والأحكام</button><button type="button" data-legal="privacy">سياسة الخصوصية</button></div><div class="pg-actions pg-row2" style="margin:6px 0 0"><button type="button" data-cmp-open="1">الشكاوى</button></div></div>'
     + (isOwner ? '<button type="button" class="about-admin" data-act="diag">فحص النشر</button>' : '<button type="button" class="about-admin" data-act="owner-login">دخول الإدارة</button>') };
 }
 function openAbout(){ pgStack = []; $('pgOverlay').style.zIndex = '44'; pgOpen('about'); }
@@ -5511,7 +5504,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796729125';
+const APP_VERSION = '1796730258';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
