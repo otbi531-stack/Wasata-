@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1796737327">
+<meta name="app-version" content="1796816572">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -1077,6 +1077,7 @@ html[data-theme="luxe"] .gate-back{background:#2b2c30;color:#e6c36a}
     <div class="field"><label>الموقع على الخريطة</label><input type="text" id="fMapLink" placeholder="حدّد الموقع بالخريطة، أو الصق رابط قوقل ماب فيه الإحداثيات"><button type="button" class="map-pick-btn" id="pickMapBtn">📍 تحديد الموقع على الخريطة</button></div>
     <div class="field"><label>المطلوب</label><input type="text" id="fPrice" placeholder="مثال: 450,000 ريال أو حسب الاتفاق"></div>
     <div class="field"><label>الوسيط</label><input type="text" id="fAgent" placeholder="اسم الوسيط"></div>
+    <div class="field" id="fAdLicField"><label id="fAdLicLbl">رقم ترخيص الإعلان العقاري (الهيئة العامة للعقار) — إلزامي للعروض</label><input type="text" id="fAdLicense" inputmode="numeric" dir="ltr" maxlength="20" autocomplete="off" placeholder="أرقام فقط"></div>
     <div class="field"><label>رقم الجوال</label><input type="text" id="fPhone" placeholder="05xxxxxxxx"></div>
     <div class="field"><label>التفاصيل</label><textarea id="fDesc" placeholder="عدد الغرف، ملاحظات إضافية..."></textarea></div>
     <div class="field"><label>الصور (حتى 6 صور)</label><input type="file" id="fImage" accept="image/*" multiple><div class="img-preview-row" id="fImagePreview"></div></div>
@@ -1882,6 +1883,7 @@ function cardHTML(it, ctx){
       ${it.source ? `<div class="location">👤 من: ${srcText(it)}</div>` : ''}
       ${it.agent ? `<div class="location">🧑‍💼 الوسيط: ${esc(it.agent)}${dn ? ` <span class="deal-badge">🏅 ${dn} ${dn === 1 ? 'صفقة' : 'صفقات'}</span>` : ''}</div>` : ''}
       ${ph ? `<div class="location">📞 <a href="tel:${esc(ph)}">${esc(it.phone)}</a> · <a href="https://wa.me/${esc(waPhone(it.phone))}" target="_blank" rel="noopener noreferrer">💬 واتساب</a></div>` : ''}
+      ${it.adLicense ? `<div class="location">🪪 رقم ترخيص الإعلان: <b dir="ltr">${esc(it.adLicense)}</b></div>` : ''}
       ${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ''}
       ${actions}
     </div></div>`;
@@ -3989,6 +3991,7 @@ const ABOUT = [
   ['من نحن', ['«وسطاء المملكة» منصة رقمية تجمع الوسطاء العقاريين وملاك العقار والباحثين عن عقار في مكان واحد، لتسهيل البحث عن العقار والتواصل المباشر بين الأطراف.']],
   ['ماذا نقدّم', ['عروض وطلبات عقارية يعرضها الوسطاء الأعضاء.', 'تواصل مباشر بين الملاك والمشترين عبر قناة «مباشر».']],
   ['إتاحة التجربة للجهات الرقابية', ['المنصة متاحة للتجربة مباشرة على https://wastaksa.com بصفة زائر دون حساب (تصفح العروض والطلبات)، ويمكن إنشاء حساب من «حسابي».', 'وللجهات الرقابية طلب حساب وسيط تجريبي لاختبار النشر والإدارة عبر الدعم الفني أو البريد otbi531@gmail.com.']],
+  ['ضوابط الإعلان والتوثيق', ['لا ينشر إعلاناً إلا عضو معتمد من إدارة المنصة بعد تقديم طلب عضوية يتضمن الاسم ورقم الجوال ورقم رخصة التسويق العقاري (فال).', 'يُلزَم المعلن بإدخال رقم ترخيص الإعلان العقاري الصادر من الهيئة العامة للعقار مع كل عرض، ويظهر الرقم في الإعلان.', 'تُزيل الإدارة أي إعلان غير مرخص أو مخالف، ويمكن لأي مستخدم الإبلاغ عن إعلان أو تقديم شكوى من قسم «الشكاوى».']],
   ['كيف نعمل', ['المنصة وسيلة عرض وتواصل، وليست طرفاً في عقود البيع أو الإيجار. وتخضع بياناتك لسياسة الخصوصية.']]
 ];
 function pgAbout(){
@@ -4970,7 +4973,9 @@ $('fSource').addEventListener('change', () => {
   srcPrev = v; syncSourceNames();
   if(need) $('fSourceNames').focus();
 });
-$('fListingType').addEventListener('change', () => { fillSources($('fSource').value, false); srcPrev = $('fSource').value; syncSourceNames(); syncPersonLabel(); });
+const adLicNeeded = () => $('fListingType').value !== 'طلب' && !isOwner;
+function syncAdLic(){ $('fAdLicField').style.display = $('fListingType').value === 'طلب' ? 'none' : ''; }
+$('fListingType').addEventListener('change', () => { syncAdLic(); fillSources($('fSource').value, false); srcPrev = $('fSource').value; syncSourceNames(); syncPersonLabel(); });
 
 // ===== اسم الشخص (مالك العرض / صاحب الطلب): ملاحظة خاصة لا يراها إلا صاحب الإعلان والمدير =====
 let notesMap = {}, notesUnsub = null, memberMode = null;
@@ -5015,6 +5020,7 @@ function openModal(edit){
   $('fPrice').value = edit ? (edit.price || '') : '';
   $('fAgent').value = edit ? (edit.agent || '') : '';
   $('fPhone').value = edit ? (edit.phone || '') : '';
+  $('fAdLicense').value = edit ? (edit.adLicense || '') : ''; syncAdLic();
   $('fDesc').value = edit ? (edit.desc || '') : '';
   fillSources(edit ? normSource(edit.source) : '', true);
   $('fSourceNames').value = edit ? (edit.sourceNames || '') : '';
@@ -5105,12 +5111,16 @@ $('saveBtn').addEventListener('click', async () => {
   if(!source && !editingId){ toast('اختر صفة مقدّم الإعلان في حقل «من»'); return; }
   if(source === SOURCE_MULTI && !sourceNames){ toast('اكتب أسماء الوسطاء'); return; }
   if(source === SOURCE_OTHER && !sourceNames){ toast('اكتب صفة مقدّم الإعلان في الحقل الظاهر'); return; }
+  const adLic = toWestern($('fAdLicense').value).replace(/[\s\-]/g, '');
+  if(adLic && !/^\d{6,20}$/.test(adLic)){ toast('رقم ترخيص الإعلان أرقام فقط (6 إلى 20 رقماً)', 4500); return; }
+  if(adLicNeeded() && !adLic){ toast('أدخل رقم ترخيص الإعلان العقاري من الهيئة العامة للعقار قبل النشر', 5000); return; }
   { const ib = formImages.reduce((a, x) => a + x.length, 0); if(ib > 1000000){ toast('حجم الصور كبير على الإعلان. احذف صورة أو اثنتين ثم انشر', 5500); return; } }
   const item = {
     type: $('fListingType').value, propertyType: $('fPropertyType').value, city: $('fCity').value,
     neighborhood: $('fNeighborhood').value.trim(), area: $('fArea').value.trim(), mapLink,
     price: $('fPrice').value.trim(), agent: $('fAgent').value.trim(), phone: $('fPhone').value.trim(),
     desc: $('fDesc').value.trim(), images: formImages, image: null, video: vInfo ? vInfo.url : '',
+    adLicense: $('fListingType').value === 'طلب' ? '' : adLic,
     source, sourceNames: (source === SOURCE_MULTI || source === SOURCE_OTHER) ? sourceNames : ''
   };
   saving = true; $('saveBtn').disabled = true;
@@ -5503,7 +5513,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1796737327';
+const APP_VERSION = '1796816572';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
