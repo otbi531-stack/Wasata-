@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="app-version" content="1797250017">
+<meta name="app-version" content="1797250326">
 <!--
   وسطاء المملكة © 2026 — جميع الحقوق محفوظة.  Wasata Almamlaka © 2026 — All rights reserved.
   يُمنع نسخ هذا التطبيق أو تعديله أو إعادة نشره أو استضافته على نطاق آخر أو إجراء هندسة عكسية له دون إذن كتابي.
@@ -1686,7 +1686,10 @@ const ARCHIVE_DAYS = 183; // ستة أشهر: بعدها يختفي الإعلا
 const effDate = it => it.renewedAt || it.createdAt || 0;
 const isSold = it => !!it.sold;
 const isExpired = it => { const d = effDate(it); return !it.pinned && !it.sold && d > 0 && (Date.now() - d) > ARCHIVE_DAYS * 864e5; };
-const isActive = it => !isSold(it) && !isExpired(it);
+const isUnlic = it => it.type !== 'طلب' && !String(it.adLicense || '').trim();   // عرض/استثمار بلا رقم ترخيص إعلان: يُخفى عن العامة ويبقى لصاحبه والإدارة
+const isLicHidden = it => isUnlic(it) && !isSold(it) && !isExpired(it);
+const isActive = it => !isSold(it) && !isExpired(it) && !isUnlic(it);
+const seesHidden = l => isOwner || !!(uid && l.ownerId === uid);
 // نص النوع كما يظهر: يحترم إعلانات حُفظت سابقاً كـ«عرض» بتصنيف استثمار
 // ترقيم الإعلانات مرتبط بالعضو: «رقم العضو-حرف النوع+تسلسله عند العضو» مثل 12-A3 (A عروض، B طلبات، C استثمار). الإدارة = 0
 const codePrefix = l => l.type === 'طلب' ? 'B' : (typeText(l) === 'استثمار' ? 'C' : 'A');
@@ -1909,6 +1912,7 @@ function cardHTML(it, ctx){
       ${it.source ? `<div class="location">👤 من: ${srcText(it)}</div>` : ''}
       ${it.agent ? `<div class="location">🧑‍💼 الوسيط: ${esc(it.agent)}${dn ? ` <span class="deal-badge">🏅 ${dn} ${dn === 1 ? 'صفقة' : 'صفقات'}</span>` : ''}</div>` : ''}
       ${ph ? `<div class="location">📞 <a href="tel:${esc(ph)}">${esc(it.phone)}</a> · <a href="https://wa.me/${esc(waPhone(it.phone))}" target="_blank" rel="noopener noreferrer">💬 واتساب</a></div>` : ''}
+      ${(isLicHidden(it) && (mine || isOwner)) ? `<div class="location" style="color:#8c2f2f;font-weight:800">⛔ مخفي عن العامة: أضف رقم ترخيص الإعلان من «تعديل» ليظهر</div>` : ''}
       ${it.adLicense ? `<div class="location">🪪 رقم ترخيص الإعلان: <b dir="ltr">${esc(it.adLicense)}</b></div>` : ''}
       ${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ''}
       ${actions}
@@ -1935,7 +1939,7 @@ function render(){
   else{
     $('fltArchive').classList.toggle('active', showArchive);
     $('fltSave').textContent = savedSearch ? '🔕 إلغاء البحث المحفوظ' : '🔔 حفظ هذا البحث';
-    rows = listings.filter(l => (lib === 'all' || (lib === 'طلب') === (l.type === 'طلب')) && (showArchive ? (!isActive(l) && (!isExpired(l) || isOwner || (uid && l.ownerId === uid))) : isActive(l)));
+    rows = listings.filter(l => (lib === 'all' || (lib === 'طلب') === (l.type === 'طلب')) && (showArchive ? (!isActive(l) && !isLicHidden(l) && (!isExpired(l) || isOwner || (uid && l.ownerId === uid))) : (isActive(l) || (isLicHidden(l) && seesHidden(l)))));
     const q = $('fltSearch').value.trim().toLowerCase(), fc = $('fltCity').value, ft = $('fltType').value;
     if(fc) rows = rows.filter(l => l.city === fc);
     if(ft) rows = rows.filter(l => l.propertyType === ft);
@@ -4017,7 +4021,7 @@ const ABOUT = [
   ['من نحن', ['«وسطاء المملكة» منصة رقمية تجمع الوسطاء العقاريين وملاك العقار والباحثين عن عقار في مكان واحد، لتسهيل البحث عن العقار والتواصل المباشر بين الأطراف.']],
   ['ماذا نقدّم', ['عروض وطلبات عقارية يعرضها الوسطاء الأعضاء.', 'تواصل مباشر بين الملاك والمشترين عبر قناة «مباشر».']],
   ['إتاحة التجربة للجهات الرقابية', ['المنصة متاحة للتجربة مباشرة على https://wastaksa.com بصفة زائر دون حساب (تصفح العروض والطلبات)، ويمكن إنشاء حساب من «حسابي».', 'وللجهات الرقابية طلب حساب وسيط تجريبي لاختبار النشر والإدارة عبر الدعم الفني أو البريد otbi531@gmail.com.']],
-  ['ضوابط الإعلان والتوثيق', ['لا ينشر إعلاناً إلا عضو معتمد من إدارة المنصة بعد تقديم طلب عضوية يتضمن الاسم ورقم الجوال ورقم رخصة التسويق العقاري (فال).', 'يُلزَم المعلن بإدخال رقم ترخيص الإعلان العقاري الصادر من الهيئة العامة للعقار مع كل عرض، ويظهر الرقم في الإعلان.', 'تُزيل الإدارة أي إعلان غير مرخص أو مخالف، ويمكن لأي مستخدم الإبلاغ عن إعلان أو تقديم شكوى من قسم «الشكاوى».']],
+  ['ضوابط الإعلان والتوثيق', ['لا ينشر إعلاناً إلا عضو معتمد من إدارة المنصة بعد تقديم طلب عضوية يتضمن الاسم ورقم الجوال ورقم رخصة التسويق العقاري (فال).', 'يُلزَم المعلن بإدخال رقم ترخيص الإعلان العقاري الصادر من الهيئة العامة للعقار مع كل عرض، ويظهر الرقم في الإعلان.', 'أي عرض أو استثمار بلا رقم ترخيص إعلان يُخفى تلقائياً عن العامة ولا يراه إلا صاحبه والإدارة إلى أن يُضاف الرقم.', 'تُزيل الإدارة أي إعلان غير مرخص أو مخالف، ويمكن لأي مستخدم الإبلاغ عن إعلان بزر 🚩 أو تقديم شكوى من قسم «الشكاوى».']],
   ['كيف نعمل', ['المنصة وسيلة عرض وتواصل، وليست طرفاً في عقود البيع أو الإيجار. وتخضع بياناتك لسياسة الخصوصية.']]
 ];
 function pgAbout(){
@@ -4999,7 +5003,7 @@ $('fSource').addEventListener('change', () => {
   srcPrev = v; syncSourceNames();
   if(need) $('fSourceNames').focus();
 });
-const adLicNeeded = () => $('fListingType').value !== 'طلب' && !isOwner;
+const adLicNeeded = () => $('fListingType').value !== 'طلب';
 function syncAdLic(){ $('fAdLicField').style.display = $('fListingType').value === 'طلب' ? 'none' : ''; }
 $('fListingType').addEventListener('change', () => { syncAdLic(); fillSources($('fSource').value, false); srcPrev = $('fSource').value; syncSourceNames(); syncPersonLabel(); });
 
@@ -5539,7 +5543,7 @@ function downloadBackup(){
 }
 
 // التحديث التلقائي: يفحص إن كان هناك إصدار أحدث ويُحمّله بدون أي تسجيل جديد
-const APP_VERSION = '1797250017';
+const APP_VERSION = '1797250326';
 async function checkForUpdate(manual){
   try{
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });   // أول 4KB تكفي لقراءة رقم الإصدار (الصفحة كبيرة)
